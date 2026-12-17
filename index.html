@@ -1036,8 +1036,159 @@ section.sec,section.zr,section.pin-sec{position:relative}
 .note::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;border-radius:0!important;box-shadow:none!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M12%2011v5%22/%3E%3Cpath%20d%3D%22M12%207.8v.1%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M12%2011v5%22/%3E%3Cpath%20d%3D%22M12%207.8v.1%22/%3E%3C/svg%3E") center/contain no-repeat}
 [data-theme=light] .xbadge{color:#3B2A8C!important}
 </style>
+<style id="v21">
+/* ===== v21 (17 dic): review fixes. Continuous aura, cleaner sections, separate mobile layout ===== */
+html{background:var(--bg)}body{background:transparent!important}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;left:0;top:0;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;will-change:transform;opacity:.55;
+ background:radial-gradient(closest-side,var(--ac) 0%,color-mix(in srgb,var(--ac) 45%,transparent) 38%,transparent 72%)}
+.aurora i:nth-child(1){--ac:#5B3FD6}.aurora i:nth-child(2){--ac:#2F7F86}.aurora i:nth-child(3){--ac:#8F3F8F}
+.aurora i:nth-child(4){--ac:#3D2FA8}.aurora i:nth-child(5){--ac:#6E4FE0}.aurora i:nth-child(6){--ac:#2A5FA0}
+:root[data-theme=light] .aurora i{opacity:.32}
+:root[data-theme=light] .aurora i:nth-child(1){--ac:#B9A8FF}:root[data-theme=light] .aurora i:nth-child(2){--ac:#9FE6DC}:root[data-theme=light] .aurora i:nth-child(3){--ac:#FFB3D6}
+:root[data-theme=light] .aurora i:nth-child(4){--ac:#C9BEFF}:root[data-theme=light] .aurora i:nth-child(5){--ac:#A894FF}:root[data-theme=light] .aurora i:nth-child(6){--ac:#B8E9FF}
+#how,#events,#zones,#payments,#live,#door,#reservations,#control,#follow,#faq,#finalSec,#feel,#together,#plans,.zr,.pin-sec,footer{background:none!important;background-image:none!important}
+.hero-bg{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
+.hero-bg::after{background:none!important}
+
+/* hero: region, title, text, buttons, then the app */
+.hero .rgn{margin:0 0 18px}
+.hero .happ{margin:26px 0 0;gap:12px;opacity:.92}
+.hero .happ-t{font-size:.86rem;font-weight:600;color:var(--muted)}
+.hero .happ .sbadge{transform:scale(.92);transform-origin:left center}
+
+/* Book the feeling: one row that keeps rolling, 3D icons instead of photos */
+#feel{padding-bottom:40px}
+#feel .head{margin-bottom:26px}
+.xp-row{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.xp-row::-webkit-scrollbar{display:none}
+.xp-row.drag{cursor:grabbing}
+.xp-track{display:flex;gap:10px;width:max-content;padding:10px 6vw 22px}
+.xp{width:230px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:inherit;text-decoration:none;padding:6px 10px 10px;user-select:none;-webkit-user-select:none}
+.xp-ic{width:168px;height:168px;display:grid;place-items:center;position:relative;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.xp-ic::before{content:"";position:absolute;inset:16% 12% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(143,120,250,.45),transparent 75%);filter:blur(6px);z-index:-1}
+.xp-ic img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.xp:hover .xp-ic{transform:translateY(-6px) scale(1.04)}
+.xp b{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+.xp-p{font-size:.86rem;color:var(--muted);line-height:1.4;max-width:200px}
+#feel .fe-cta{justify-content:center;margin-top:8px}
+
+/* Made for everyone: no boxes, centred, pills only */
+#control .head{text-align:center;margin-left:auto;margin-right:auto}
+#control .bento{gap:34px 22px}
+#control .bx{align-items:center;text-align:center;padding:0!important}
+#control .bx:hover{transform:none}
+#control .bx,:root[data-theme=light] #control .bx{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-theme=light] #plans .btn-g{border:1px solid var(--line)}
+#control .bx .vis{background:none!important;box-shadow:none!important;border:0!important;height:auto;min-height:56px;justify-content:center;width:100%;margin-bottom:12px;padding:0!important}
+#control .bx h3{font-size:1.08rem}
+#control .bx p{max-width:300px;margin:0 auto}
+#control .vseg{background:none!important;border:0!important;padding:0;gap:6px;width:auto;justify-content:center}
+#control .vseg i{display:none}
+#control .vseg span,#control .route span{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:.78rem;font-weight:700;color:color-mix(in srgb,var(--ink) 70%,transparent);background:none!important;transition:all .3s}
+#control .vseg span.on{background:var(--btn,var(--grad))!important;color:#120d26;border-color:transparent}
+:root[data-theme=light] #control .vseg span.on{color:#fff}
+#control .stg2,#control .secv{justify-content:center}
+#control .avs{justify-content:center}
+#control .route{max-width:300px;margin:0 auto}
+#control .xbv{justify-content:center}
+
+/* One exclusive circle: icon cards that flip */
+.fcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.fc{all:unset;cursor:pointer;display:block;height:200px;perspective:1000px;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible .fc-in{outline:2px solid #8F78FA;outline-offset:4px;border-radius:22px}
+.fc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+.fc-f,.fc-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px 22px;border-radius:22px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fc-f{background:none}
+.fc-ic{position:relative}.fc-ic::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,120,250,.32),transparent);z-index:-1}
+.fc-b{transform:rotateY(180deg);background:radial-gradient(100% 100% at 50% 50%,rgba(143,120,250,.22),rgba(147,233,224,.08) 70%,transparent);font-size:.92rem;line-height:1.5;color:var(--ink)}
+.fc-b p{margin:0;color:inherit!important;font-size:inherit!important}
+.fc-ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#8F78FA,#5B3FD6);box-shadow:0 14px 30px -12px rgba(91,63,214,.8)}
+.fc-ic svg{width:28px;height:28px}
+.fc-h{font-weight:700;font-size:1.06rem;letter-spacing:-.01em;line-height:1.3}
+.fc-h .tg-soon{display:block;margin:6px auto 0;width:max-content}
+.fc-more{font-size:.74rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.fc-more::after{content:"↻";font-size:.9rem}
+.fc.on .fc-in{transform:rotateY(180deg)}
+@media(hover:hover) and (min-width:941px){.fc:hover .fc-in{transform:rotateY(180deg)}.fc-more{visibility:hidden}}
+
+/* Membership: tabs, short summary, details on demand, no heavy boxes */
+#plans .head{margin-bottom:10px}
+.pl-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);margin:6px 0 26px}
+.pl-tabs button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.pl-tabs button.on{background:var(--btn,var(--grad));color:#120d26}
+:root[data-theme=light] .pl-tabs button.on{color:#fff}
+.pl-pane{display:none}.pl-pane.on{display:block;animation:plIn .45s ease}
+@keyframes plIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pl-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.pl-sum div{display:flex;flex-direction:column;gap:2px}
+.pl-sum b{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(120deg,#FFA6D3,#C9BEFF 45%,#93E9E0);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+:root[data-theme=light] .pl-sum b{background:linear-gradient(120deg,#C2408A,#5B3FD6 50%,#1E8C80);-webkit-background-clip:text;background-clip:text}
+.pl-sum span{font-size:.86rem;color:var(--muted)}
+.pl-more{margin:14px 0 24px;border-top:1px solid var(--line);padding-top:12px}
+.pl-more summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none;display:inline-flex;align-items:center;gap:8px}
+.pl-more summary::-webkit-details-marker{display:none}
+.pl-more summary::after{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:600;transition:transform .3s}
+.pl-more[open] summary::after{transform:rotate(45deg)}
+.pl-more .pl-tw{margin-top:12px}
+#plans .pl-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px}
+#plans .pl-c{background:none!important;border:0!important;border-radius:0;padding:8px 30px 14px;box-shadow:none!important}
+#plans .pl-cols .pl-c+.pl-c{border-left:1px solid var(--line)!important}
+#plans .pl-c.gold{background:radial-gradient(70% 60% at 50% 30%,rgba(143,120,250,.16),transparent 75%)!important}
+#plans .pl-c ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:7px}
+#plans .pl-c li{position:relative;padding-left:22px;font-size:.9rem}
+#plans .pl-c li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid #93E9E0;border-bottom:2px solid #93E9E0;transform:rotate(-45deg)}
+#plans .pl-c .btn{align-self:flex-start}
+#plans .pl-more .pl-g{grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+#plans .pl-more .pl-c{padding:8px 20px}
+#plans .pl-more .pl-c+.pl-c{border-left:1px solid var(--line)!important}
+#plans .pl-note{font-size:.82rem;color:var(--muted)}
+
+/* final CTA: shorter */
+#final p{max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ===== phone layout (its own experience, lighter) ===== */
+@media(max-width:940px){
+  .hero{min-height:auto;padding:84px 0 18px}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}
+  .hero .lead{font-size:.98rem!important}
+  .hero .trust{gap:6px 14px}
+  .stage{height:390px}
+  .slot{width:180px;height:378px}
+  .gal{opacity:.25!important;transform:rotate(-9deg) scale(.62)}
+  .float{transform:scale(.82)}
+  .f1{left:2px;top:40px}.f3{right:2px;bottom:40px}
+  .fcs{grid-template-columns:1fr 1fr;gap:12px}
+  .fc{height:190px}
+  .fc-f,.fc-b{padding:14px}
+  .fc-b{font-size:.82rem}
+  .fc-ic{width:48px;height:48px}.fc-ic svg{width:24px;height:24px}
+  .fc-h{font-size:.95rem}
+  #control .bento{grid-template-columns:1fr 1fr;gap:28px 14px}
+  #control .bx p{font-size:.8rem}
+  .pl-sum{grid-template-columns:1fr 1fr;gap:14px}
+  #plans .pl-cols,#plans .pl-more .pl-g{grid-template-columns:1fr}
+  #plans .pl-cols .pl-c+.pl-c,#plans .pl-more .pl-c+.pl-c{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:20px;margin-top:8px}
+  #plans .pl-c{padding:8px 4px 14px}
+  .pl-tw{overflow-x:auto}
+  .mbar{display:flex!important;gap:8px}
+  .mbar .btn{height:44px;font-size:.88rem}
+}
+@media(max-width:600px){
+  .sec{padding:52px 0}
+  .hero .happ .sbadges{gap:6px}
+  .hero .happ .sbadge{transform:scale(.84)}
+  .xp{width:170px;padding:4px 6px 8px}
+  .xp-ic{width:124px;height:124px}
+  .xp b{font-size:.94rem}.xp-p{font-size:.8rem}
+  #control .bento{grid-template-columns:1fr}
+  .pl-sum b{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){.fc-in,.xp-ic{transition:none}}
+</style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
 
 <header class="hdr" id="hdr">
@@ -1127,7 +1278,6 @@ section.sec,section.zr,section.pin-sec{position:relative}
   <div class="hero-bg" id="heroBg"></div>
   <div class="wrap">
     <div>
-      <div class="happ"><span class="happ-t" data-i18n="ha.t">Get the TIXxOS app</span><div class="sbadges"><span class="sbadge" role="link" aria-disabled="true" data-cta="store_apple_hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.7zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small data-i18n="sb.a">Download on the</small><b>App Store</b></span></span><span class="sbadge" role="link" aria-disabled="true" data-cta="store_google_hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC05" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1 .6 1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.8-6.2z"/><path fill="#4285F4" d="M16.8 8.6 5 2.4c-.5-.3-1-.3-1.4-.1l9.8 9.7 3.4-3.4z"/></svg><span><small data-i18n="sb.g">GET IT ON</small><b>Google Play</b></span></span><em class="sbsoon" data-i18n="sb.s">Coming soon</em></div></div>
       <div class="xbadge rgn"><span data-i18n="rg.t">Experiences in</span><button type="button" data-region="us"><b class=cc>US</b> USA</button><button type="button" data-region="co"><b class=cc>CO</b> Colombia</button></div>
       <h1><span data-i18n="hero2.a">Live the plan.</span><br><span class="gt" data-i18n="hero2.b">Or create it.</span></h1>
       <p class="lead" style="font-size:1.06rem" data-i18n="hero2.sub">Private yachts, VIP tables, front-row concerts, beach clubs and fine dining, for those who expect more. Secure your access in one place, or host your own exclusive experience and follow every sale live.</p>
@@ -1135,12 +1285,13 @@ section.sec,section.zr,section.pin-sec{position:relative}
         <a class="btn btn-p" href="events.html" data-cta="hero_explore"><span data-i18n="cta.explore">Explore events</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-g" data-href="login" href="login.html?next=create" data-cta="hero_sell" data-i18n="cta.sell">Sell on TIXxOS</a>
       </div>
-      <div class="now"><span class="dl"></span><span data-i18n="hero.now">Now on TIXxOS:</span> <b id="heroNow">Concerts</b></div>
+      <b id="heroNow" hidden></b>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="tr.1">Tickets and reservations</span></span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="tr.2">Verified hosts only</span></span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="tr.3">Check-in from any phone</span></span>
       </div>
+      <div class="happ"><span class="happ-t" data-i18n="ha.t">Get the TIXxOS app</span><div class="sbadges"><span class="sbadge" role="link" aria-disabled="true" data-cta="store_apple_hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.7zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small data-i18n="sb.a">Download on the</small><b>App Store</b></span></span><span class="sbadge" role="link" aria-disabled="true" data-cta="store_google_hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC05" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1 .6 1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.8-6.2z"/><path fill="#4285F4" d="M16.8 8.6 5 2.4c-.5-.3-1-.3-1.4-.1l9.8 9.7 3.4-3.4z"/></svg><span><small data-i18n="sb.g">GET IT ON</small><b>Google Play</b></span></span><em class="sbsoon" data-i18n="sb.s">Coming soon</em></div></div>
     </div>
     <div class="stage">
       <div class="gal" id="gal"></div>
@@ -1152,38 +1303,6 @@ section.sec,section.zr,section.pin-sec{position:relative}
 </section>
 
 <div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
-
-<section class="sec" id="feel">
-  <style>#feel .fe-trust{justify-content:center;margin:8px auto 28px}#feel .fe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}#feel .fe-c{display:block;overflow:hidden;border-radius:20px;border:1px solid rgba(201,168,76,.38);background:rgba(127,127,127,.06);color:inherit;text-decoration:none;transition:transform .3s}#feel .fe-c:hover{transform:translateY(-4px)}#feel .fe-im{aspect-ratio:4/3;background:#111 center/cover no-repeat}#feel .fe-tx{padding:14px 16px 18px}#feel .fe-c b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#C9A84C;margin-bottom:6px}#feel .fe-c p{margin:0;font-size:1.02rem;font-weight:700;line-height:1.35}#feel .fe-cta{justify-content:center;margin-top:26px}@media (prefers-reduced-motion:reduce){#feel .fe-c{transition:none}}.psoon{font-style:normal;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(139,92,246,.22);margin-left:4px;vertical-align:middle}.psoonl{opacity:.75;pointer-events:none}.happ{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px}.happ .sbadges{margin:0}.happ-t{font-weight:700}.rgn{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.rgn button{font:inherit;font-size:.85rem;color:inherit;background:transparent;border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:2rem}.rgn button[aria-pressed=true]{background:linear-gradient(135deg,#8B5CF6,#06B6D4);border-color:transparent;color:#fff}</style>
-  <div class="wrap">
-    <div class="head c"><span class="eyebrow" data-i18n="fe.e">Book the feeling</span><h2 data-i18n="fe.h">They'll forget the ticket.<br><span class='gt'>They'll never forget the experience.</span></h2><p class="lead" data-i18n="fe.p">TIXxOS is the global platform for events and experiences, curated for guests who expect more. People forget the price and the checkout. They remember the sunset aboard the yacht, the front-row song and the table where they were welcomed by name.</p></div>
-    <div class="trust fe-trust">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="fe.t1">No surprise fees: the price you see is the price you pay</span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="fe.t2">Verified hosts only</span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="fe.t3">Curated in Miami, Orlando and Atlanta</span></span>
-    </div>
-    <div class="fe-grid">
-      <a class="fe-c" href="events.html" data-cta="feel_yachts"><div class="fe-im" data-img="yacht-night"></div><div class="fe-tx"><b data-i18n="fe.c1h">Private yachts</b><p data-i18n="fe.c1p">The sunset your crew still talks about.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_vip"><div class="fe-im" data-img="vip-table"></div><div class="fe-tx"><b data-i18n="fe.c2h">VIP tables and bottle service</b><p data-i18n="fe.c2p">The night they called your name at the door.</p></div></a>
-      <a class="fe-c" href="events.html" data-cta="feel_beach"><div class="fe-im" data-img="beach-club"></div><div class="fe-tx"><b data-i18n="fe.c3h">Beach clubs</b><p data-i18n="fe.c3p">A private daybed and nobody checking their phone.</p></div></a>
-      <a class="fe-c" href="events.html" data-cta="feel_concerts"><div class="fe-im" data-img="concert"></div><div class="fe-tx"><b data-i18n="fe.c4h">Concerts and festivals</b><p data-i18n="fe.c4p">Front row for the song everyone sang together.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_dining"><div class="fe-im" data-img="restaurant"></div><div class="fe-tx"><b data-i18n="fe.c5h">Fine dining</b><p data-i18n="fe.c5p">A chef’s table reserved only for you.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_courts"><div class="fe-im" data-img="court"></div><div class="fe-tx"><b data-i18n="fe.c6h">Courts and sports</b><p data-i18n="fe.c6p">The game you’ll replay for years.</p></div></a>
-      <a class="fe-c" href="events.html" data-cta="feel_bus"><div class="fe-im" data-img="bus"></div><div class="fe-tx"><b data-i18n="fe.c7h">Party buses</b><p data-i18n="fe.c7p">Your city, your crew, your private ride.</p></div></a>
-      <a class="fe-c" href="events.html" data-cta="feel_private"><div class="fe-im" data-img="img/private-events.webp"></div><div class="fe-tx"><b data-i18n="fe.c8h">Private events and invitations</b><p data-i18n="fe.c8p">Guest list only: weddings, birthdays and celebrations.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_wellness"><div class="fe-im" data-img="img/wellness.webp"></div><div class="fe-tx"><b data-i18n="fe.c9h">Health and wellness</b><p data-i18n="fe.c9p">Spa rituals, yoga and recovery on your schedule.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_hotels"><div class="fe-im" data-img="img/hotel.webp"></div><div class="fe-tx"><b data-i18n="fe.c10h">Hotels and private clubs</b><p data-i18n="fe.c10p">Suites and members-only clubs for the whole weekend.</p></div></a>
-      <a class="fe-c" href="events.html" data-cta="feel_tours"><div class="fe-im" data-img="img/tours.webp"></div><div class="fe-tx"><b data-i18n="fe.c11h">Tours and experiences</b><p data-i18n="fe.c11p">A private island, a curated route, a story to tell.</p></div></a>
-      <a class="fe-c" href="events.html?c=res" data-cta="feel_dayclubs"><div class="fe-im" data-img="fl-pool-day"></div><div class="fe-tx"><b data-i18n="fe.c12h">Pool and day clubs</b><p data-i18n="fe.c12p">Cabanas and day passes, all to yourself.</p></div></a>
-      
-      
-      
-      
-    </div>
-    <div class="cta fe-cta"><a class="btn btn-p" href="events.html" data-cta="feel_explore"><span data-i18n="fe.cta">Book the feeling</span></a></div>
-    <script>(function(){var r=null;try{r=localStorage.getItem('tx_region')}catch(e){}var q=location.search.match(/[?&]country=(us|co)/i);if(q)r=q[1].toLowerCase();if(r!=='us'&&r!=='co'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}r=tz==='America/Bogota'?'co':'us'}window.TXR=r;var im=function(n){return (window.ASSET&&window.ASSET[n])||(n.indexOf('/')<0?'assets/'+n+'.webp':n)};Array.prototype.forEach.call(document.querySelectorAll('#feel [data-img]'),function(d){var n=d.getAttribute('data-img');if(n==='bus')n=r==='us'?'img/party-bus-lux.webp':'fl-chiva-night';d.style.backgroundImage='url('+im(n)+')'})})();</script>
-  </div>
-</section>
 
 <section class="pin-sec" id="how">
   <div class="pin">
@@ -1199,6 +1318,16 @@ section.sec,section.zr,section.pin-sec{position:relative}
     </div>
     <div class="pin-ph"><div id="pinSlot"></div></div>
   </div>
+</section>
+
+<section class="sec" id="feel">
+  <style>#feel .fe-trust{justify-content:center;margin:8px auto 28px}#feel .fe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}#feel .fe-c{display:block;overflow:hidden;border-radius:20px;border:1px solid rgba(201,168,76,.38);background:rgba(127,127,127,.06);color:inherit;text-decoration:none;transition:transform .3s}#feel .fe-c:hover{transform:translateY(-4px)}#feel .fe-im{aspect-ratio:4/3;background:#111 center/cover no-repeat}#feel .fe-tx{padding:14px 16px 18px}#feel .fe-c b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#C9A84C;margin-bottom:6px}#feel .fe-c p{margin:0;font-size:1.02rem;font-weight:700;line-height:1.35}#feel .fe-cta{justify-content:center;margin-top:26px}@media (prefers-reduced-motion:reduce){#feel .fe-c{transition:none}}.psoon{font-style:normal;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(139,92,246,.22);margin-left:4px;vertical-align:middle}.psoonl{opacity:.75;pointer-events:none}.happ{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px}.happ .sbadges{margin:0}.happ-t{font-weight:700}.rgn{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.rgn button{font:inherit;font-size:.85rem;color:inherit;background:transparent;border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:2rem}.rgn button[aria-pressed=true]{background:linear-gradient(135deg,#8B5CF6,#06B6D4);border-color:transparent;color:#fff}</style>
+  <script>(function(){var r=null;try{r=localStorage.getItem('tx_region')}catch(e){}var q=location.search.match(/[?&]country=(us|co)/i);if(q)r=q[1].toLowerCase();if(r!=='us'&&r!=='co'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}r=tz==='America/Bogota'?'co':'us'}window.TXR=r;})();</script>
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow" data-i18n="fe.e">Book the feeling</span><h2 data-i18n="fe.h">They'll forget the ticket.<br><span class='gt'>They'll never forget the experience.</span></h2><p class="lead" data-i18n="fe.p2">People forget the price and the checkout. They remember the sunset aboard, the front-row song and the table where they were welcomed by name.</p></div>
+  </div>
+  <div class="xp-row" id="xpRow" aria-label="Experiences"><div class="xp-track" id="xpTrack"><a class="xp" href="events.html" data-cta="feel_yacht" draggable="false"><span class="xp-ic"><img src="assets/xp-yacht.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c1h">Private yachts</b><span class="xp-p" data-i18n="fe.c1p">The sunset your crew still talks about.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_vip" draggable="false"><span class="xp-ic"><img src="assets/xp-vip.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c2h">VIP tables and bottle service</b><span class="xp-p" data-i18n="fe.c2p">The night they called your name at the door.</span></a><a class="xp" href="events.html" data-cta="feel_beach" draggable="false"><span class="xp-ic"><img src="assets/xp-beach.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c3h">Beach clubs</b><span class="xp-p" data-i18n="fe.c3p">A private daybed and nobody checking their phone.</span></a><a class="xp" href="events.html" data-cta="feel_concert" draggable="false"><span class="xp-ic"><img src="assets/xp-concert.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c4h">Concerts and festivals</b><span class="xp-p" data-i18n="fe.c4p">Front row for the song everyone sang together.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_dining" draggable="false"><span class="xp-ic"><img src="assets/xp-dining.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c5h">Fine dining</b><span class="xp-p" data-i18n="fe.c5p">A chef’s table reserved only for you.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_court" draggable="false"><span class="xp-ic"><img src="assets/xp-court.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c6h">Courts and sports</b><span class="xp-p" data-i18n="fe.c6p">The game you’ll replay for years.</span></a><a class="xp" href="events.html" data-cta="feel_bus" draggable="false"><span class="xp-ic"><img src="assets/xp-bus.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c7h">Party buses</b><span class="xp-p" data-i18n="fe.c7p">Your city, your crew, your private ride.</span></a><a class="xp" href="events.html" data-cta="feel_private" draggable="false"><span class="xp-ic"><img src="assets/xp-private.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c8h">Private events and invitations</b><span class="xp-p" data-i18n="fe.c8p">Guest list only: weddings, birthdays and celebrations.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_wellness" draggable="false"><span class="xp-ic"><img src="assets/xp-wellness.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c9h">Health and wellness</b><span class="xp-p" data-i18n="fe.c9p">Spa rituals, yoga and recovery on your schedule.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_hotel" draggable="false"><span class="xp-ic"><img src="assets/xp-hotel.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c10h">Hotels and private clubs</b><span class="xp-p" data-i18n="fe.c10p">Suites and members-only clubs for the whole weekend.</span></a><a class="xp" href="events.html" data-cta="feel_tours" draggable="false"><span class="xp-ic"><img src="assets/xp-tours.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c11h">Tours and experiences</b><span class="xp-p" data-i18n="fe.c11p">A private island, a curated route, a story to tell.</span></a><a class="xp" href="events.html?c=res" data-cta="feel_pool" draggable="false"><span class="xp-ic"><img src="assets/xp-pool.webp" alt="" width="180" height="180" loading="lazy" draggable="false"></span><b data-i18n="fe.c12h">Pool and day clubs</b><span class="xp-p" data-i18n="fe.c12p">Cabanas and day passes, all to yourself.</span></a></div></div>
+  <div class="wrap"><div class="cta fe-cta"><a class="btn btn-p" href="events.html" data-cta="feel_explore"><span data-i18n="fe.cta">Book the feeling</span></a></div></div>
 </section>
 
 <section class="sec" id="events">
@@ -1331,14 +1460,14 @@ section.sec,section.zr,section.pin-sec{position:relative}
 <section class="sec" id="together">
   <style>#together .tg-soon{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;vertical-align:middle;background:rgba(139,92,246,.18)}</style>
   <div class="wrap">
-    <div class="head"><span class="eyebrow" data-i18n="tg.e">Built on trust</span><h2 data-i18n="tg.h">Everyone behind the experience, in one exclusive circle.</h2><p class="lead" data-i18n="tg.p">Organizers, venues, artists, promoters, suppliers and sponsors create and run events together inside TIXxOS. Strict rules and verification for every participant are what let guests and partners trust each other.</p></div>
-    <div class="bento">
-      <div class="bx"><h3 data-i18n="tg1.h">Verified before they sell</h3><p data-i18n="tg1.p">Every organizer, venue and partner company completes identity (KYC) and business (KYB) verification, including each business partner, before publishing. Verification is US$25 per person, charged once at checkout when you publish your first event or reservation.</p></div>
-      <div class="bx"><h3 data-i18n="tg2.h">Reviewed before it goes live</h3><p data-i18n="tg2.p">Each event and reservation is reviewed before it is published, and its refund policy is shown before anyone pays.</p></div>
-      <div class="bx"><h3><span data-i18n="tg3.h">Reputation you earn</span><span class="tg-soon" data-i18n="tg.soon">Coming soon</span></h3><p data-i18n="tg3.p">Public pages show each host's history, ratings and badges. Reputation can't be bought, and paid placement is always labeled.</p></div>
-      <div class="bx"><h3><span data-i18n="tg4.h">Collaborate inside TIXxOS</span><span class="tg-soon" data-i18n="tg.soon2">Coming soon</span></h3><p data-i18n="tg4.p">Find, contact and add collaborators and suppliers to your event without sharing phone numbers. The whole operation stays on the platform.</p></div>
-      <div class="bx"><h3 data-i18n="tg5.h">No surprise fees</h3><p data-i18n="tg5.p">Guests pay no TIXxOS service fee: the price you see is the price you pay.</p></div>
-      <div class="bx"><h3 data-i18n="tg6.h">After the night, the follow-up</h3><p data-i18n="tg6.p">The day after, we ask guests how it felt and invite them back, so your best nights bring the next ones.</p></div>
+    <div class="head"><span class="eyebrow" data-i18n="tg.e">Built on trust</span><h2 data-i18n="tg.h">Everyone behind the experience, in one exclusive circle.</h2><p class="lead" data-i18n="tg.p">Organizers, venues, artists, promoters, suppliers and sponsors run events together inside TIXxOS, with verification and clear rules for everyone.</p></div>
+    <div class="fcs">
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="fc-h"><span data-i18n="tg1.h">Verified before they sell</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg1.p">Every organizer, venue and partner company completes identity (KYC) and business (KYB) verification, including each business partner, before publishing. Verification is US$25 per person, charged once at checkout when you publish your first event or reservation.</p></span></span></button>
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l2 2 3.5-3.5"/></svg></span><span class="fc-h"><span data-i18n="tg2.h">Reviewed before it goes live</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg2.p">Each event and reservation is reviewed before it is published, and its refund policy is shown before anyone pays.</p></span></span></button>
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="fc-h"><span data-i18n="tg3.h">Reputation you earn</span><span class="tg-soon" data-i18n="tg.soon">Coming soon</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg3.p">Public pages show each host's history, ratings and badges. Reputation can't be bought, and paid placement is always labeled.</p></span></span></button>
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M14.5 15c2.6-.6 5.4.6 6.5 4"/></svg></span><span class="fc-h"><span data-i18n="tg4.h">Collaborate inside TIXxOS</span><span class="tg-soon" data-i18n="tg.soon2">Coming soon</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg4.p">Find, contact and add collaborators and suppliers to your event without sharing phone numbers. The whole operation stays on the platform.</p></span></span></button>
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5l8-8h7.5v7.5l-8 8z"/><circle cx="15" cy="9" r="1.4"/><path d="M4 20L20 4" opacity=".55"/></svg></span><span class="fc-h"><span data-i18n="tg5.h">No surprise fees</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg5.p">Guests pay no TIXxOS service fee: the price you see is the price you pay.</p></span></span></button>
+      <button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 10.3c0-1 .8-1.8 1.7-1.8.5 0 .9.2 1.2.6.3-.4.7-.6 1.2-.6.9 0 1.7.8 1.7 1.8 0 1.8-2.9 3.3-2.9 3.3s-2.9-1.5-2.9-3.3z"/></svg></span><span class="fc-h"><span data-i18n="tg6.h">After the night, the follow-up</span></span><span class="fc-more" data-i18n="fc.more">Tap to read</span></span><span class="fc-b"><p data-i18n="tg6.p">The day after, we ask guests how it felt and invite them back, so your best nights bring the next ones.</p></span></span></button>
     </div>
   </div>
 </section>
@@ -1365,10 +1494,12 @@ section.sec,section.zr,section.pin-sec{position:relative}
 <section class="sec" id="plans">
   <style>#plans .pl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px;margin-top:18px}#plans .pl-c{position:relative;padding:22px 20px;border-radius:20px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.06);display:flex;flex-direction:column;gap:10px}#plans .pl-c.gold{border-color:rgba(201,168,76,.65);background:linear-gradient(160deg,rgba(201,168,76,.16),rgba(139,92,246,.08))}#plans .pl-k{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;font-weight:700}#plans .pl-n{font-size:1.25rem;font-weight:800;margin:0}#plans .pl-p{font-size:1.7rem;font-weight:800;line-height:1.1}#plans .pl-p small{font-size:.85rem;font-weight:600;opacity:.75}#plans .pl-s{font-size:.85rem;opacity:.75;margin:-4px 0 0}#plans ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.95rem;line-height:1.4}#plans .pl-c .btn{margin-top:auto;align-self:flex-start}#plans .pl-h{margin:40px 0 0;font-size:1.2rem}#plans .pl-tw{overflow-x:auto;margin-top:14px}#plans .pl-t{width:100%;border-collapse:collapse;font-size:.95rem}#plans .pl-t th,#plans .pl-t td{padding:11px 8px;border-bottom:1px solid rgba(127,127,127,.2);text-align:left;vertical-align:top}#plans .pl-t th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}#plans .pl-t td+td,#plans .pl-t th+th{white-space:nowrap;text-align:right;font-weight:700}#plans .pl-note{opacity:.75;font-size:.88rem;margin-top:12px}#plans .pl-c .psoon{position:absolute;top:16px;right:16px;margin:0}</style>
   <div class="wrap">
-    <div class="head"><span class="eyebrow" data-i18n="pl.e">Pricing</span><h2 data-i18n="pl.h">Membership has its privileges.</h2><p class="lead" data-i18n="pl.p">Guests never pay service fees. Hosts only pay when they sell. Choose the membership that matches how you live and how you host.</p></div>
+    <div class="head"><span class="eyebrow" data-i18n="pl.e">Pricing</span><h2 data-i18n="pl.h">Membership has its privileges.</h2><p class="lead" data-i18n="pl.p">Guests never pay service fees and hosts only pay when they sell.</p></div>
 
-    <h3 class="pl-h" id="pl-fees" data-i18n="pl.h1">Host fees</h3>
-    <div class="pl-tw"><table class="pl-t"><thead><tr><th data-i18n="pl.th1">Category</th><th data-i18n="pl.th2">Standard</th><th>Preferred</th></tr></thead><tbody>
+    <div class="pl-tabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true" data-pl="h" data-i18n="pl.tH">For hosts</button><button type="button" role="tab" aria-selected="false" data-pl="g" data-i18n="pl.tG">For guests</button></div>
+    <div class="pl-pane on" data-pane="h">
+      <div class="pl-sum"><div><b>5%</b><span data-i18n="pl.s1">per ticket</span></div><div><b>12%</b><span data-i18n="pl.s2">per reservation</span></div><div><b>0%</b><span data-i18n="pl.s3">service fee for guests</span></div><div><b data-i18n="pl.free">Free</b><span data-i18n="pl.s4">invitation-only events</span></div></div>
+      <details class="pl-more" id="pl-fees"><summary data-i18n="pl.allf">See every fee by category</summary><div class="pl-tw"><table class="pl-t"><thead><tr><th data-i18n="pl.th1">Category</th><th data-i18n="pl.th2">Standard</th><th>Preferred</th></tr></thead><tbody>
       <tr><td data-i18n="pl.r1">Tickets: concerts, festivals, sports, theater and nightlife</td><td>5%</td><td>8%</td></tr>
       <tr><td data-i18n="pl.r2">Health and wellness events</td><td>5%</td><td>8%</td></tr>
       <tr><td data-i18n="pl.r3">Courts</td><td>5%</td><td>8%</td></tr>
@@ -1376,26 +1507,22 @@ section.sec,section.zr,section.pin-sec{position:relative}
       <tr><td data-i18n="pl.r5">Parks and attractions</td><td>10%</td><td>13%</td></tr>
       <tr><td data-i18n="pl.r6">Yachts, party buses and limos, VIP tables, beach clubs, hotels, tours, venues and wellness reservations</td><td>12%</td><td>15%</td></tr>
       <tr><td data-i18n="pl.r7">Free and invitation-only events (weddings, celebrations)</td><td data-i18n="pl.free">Free</td><td>—</td></tr>
-    </tbody></table></div>
-    <p class="pl-note" data-i18n="pl.n1">Guests pay no service fee. Card processing is covered by the host, and payouts are released after the event. Preferred adds 3 points for top, labeled placement, with no monthly fee.</p>
-
-    <h3 class="pl-h" id="pl-guests" data-i18n="pl.h2">Memberships for guests</h3>
-    <div class="pl-g">
-      <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kg">Guests</span><h4 class="pl-n">VIP Privé</h4><div class="pl-p">US$99<small data-i18n="pl.yr"> / year</small></div><ul><li data-i18n="pl.v1">Member pricing from every host</li><li data-i18n="pl.v2">24-hour presale access</li><li data-i18n="pl.v3">Priority waitlist</li><li data-i18n="pl.v4">Alerts from your favorite hosts</li></ul><a class="btn btn-g sm" href="login.html?plan=vip-prive" data-cta="plan_vip_prive" data-i18n="pl.wl">Join the waitlist</a></div>
-      <div class="pl-c gold"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kg">Guests</span><h4 class="pl-n">Privé Black</h4><div class="pl-p">US$299<small data-i18n="pl.yr"> / year</small></div><ul><li data-i18n="pl.b1">Everything in VIP Privé</li><li data-i18n="pl.b2">An AI concierge that plans and books your night</li><li data-i18n="pl.b3">48-hour presale and Black-only experiences</li><li data-i18n="pl.b4">Free date changes when the host allows it</li><li data-i18n="pl.b5">Priority support on WhatsApp</li></ul><a class="btn btn-p sm" href="login.html?plan=prive-black" data-cta="plan_prive_black" data-i18n="pl.wl">Join the waitlist</a></div>
-    </div>
-
-    <h3 class="pl-h" id="pl-hosts" data-i18n="pl.h3">Memberships for hosts</h3>
-    <div class="pl-g">
+    </tbody></table></div><p class="pl-note" data-i18n="pl.n1">Guests pay no service fee. Card processing is covered by the host, and payouts are released after the event. Preferred adds 3 points for top, labeled placement, with no monthly fee.</p></details>
+      <div class="pl-g pl-cols">
       <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Pro</h4><div class="pl-p">US$9.99<small data-i18n="pl.mo"> / month</small></div><p class="pl-s" data-i18n="pl.pro.y">or US$99 a year</p><ul><li data-i18n="pl.o1">Video on your events and reservations</li><li data-i18n="pl.o2">Presales and dynamic pricing</li><li data-i18n="pl.o3">Sales analytics</li><li data-i18n="pl.o4">AI assistant included</li></ul><a class="btn btn-g sm" href="login.html?plan=pro" data-cta="plan_pro" data-i18n="pl.wl">Join the waitlist</a></div>
       <div class="pl-c gold"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Elite</h4><div class="pl-p">US$29.99<small data-i18n="pl.mo"> / month</small></div><p class="pl-s" data-i18n="pl.el.y">or US$299 a year</p><ul><li data-i18n="pl.l1">Everything in Pro</li><li data-i18n="pl.l2">Advanced AI powered by Claude</li><li data-i18n="pl.l3">CRM and team roles</li><li data-i18n="pl.l4">Advanced insights and AI-suggested pricing</li><li data-i18n="pl.l5">Priority support</li></ul><a class="btn btn-p sm" href="login.html?plan=elite" data-cta="plan_elite" data-i18n="pl.wl">Join the waitlist</a></div>
     </div>
-
-    <h3 class="pl-h" id="pl-pack" data-i18n="pl.h4">Packages</h3>
-    <div class="pl-g">
+      <details class="pl-more" id="pl-pack"><summary data-i18n="pl.pk">Verification, Preferred and AI credits</summary><div class="pl-g">
       <div class="pl-c gold" id="pl-verify"><span class="pl-k" data-i18n="pl.kv">Required to publish</span><h4 class="pl-n" data-i18n="pl.vn">Verification (KYC / KYB)</h4><div class="pl-p">US$25<small data-i18n="pl.pp"> / person</small></div><ul><li data-i18n="pl.k1">Charged once, at checkout, when you publish your first event or reservation</li><li data-i18n="pl.k2">Companies: US$25 for the business plus US$25 for each partner, all in one checkout</li><li data-i18n="pl.k3">Example: a company with 2 partners pays US$75</li><li data-i18n="pl.k4">Renewal: US$25</li><li data-i18n="pl.k5">Fill in every partner carefully: the total depends on it</li></ul><a class="btn btn-p sm" data-href="login" href="login.html?next=create" data-cta="plan_verify" data-i18n="cta.create">Create my event</a></div>
       <div class="pl-c"><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Preferred</h4><div class="pl-p">+3 pts<small data-i18n="pl.fee"> on your fee</small></div><ul><li data-i18n="pl.f1">No monthly fee</li><li data-i18n="pl.f2">Top placement, labeled Featured</li><li data-i18n="pl.f3">Home page and recommendations</li><li data-i18n="pl.f4">Included in city launch videos and campaigns</li></ul></div>
       <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n" data-i18n="pl.an">AI credits</h4><div class="pl-p" data-i18n="pl.ap">Pay as you go</div><ul><li data-i18n="pl.a1">For AI agents, content and campaigns</li><li data-i18n="pl.a2">One total price at checkout</li><li data-i18n="pl.a3">Monthly credits included with Pro and Elite</li></ul></div>
+    </div></details>
+    </div>
+    <div class="pl-pane" data-pane="g">
+      <div class="pl-g pl-cols">
+      <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kg">Guests</span><h4 class="pl-n">VIP Privé</h4><div class="pl-p">US$99<small data-i18n="pl.yr"> / year</small></div><ul><li data-i18n="pl.v1">Member pricing from every host</li><li data-i18n="pl.v2">24-hour presale access</li><li data-i18n="pl.v3">Priority waitlist</li><li data-i18n="pl.v4">Alerts from your favorite hosts</li></ul><a class="btn btn-g sm" href="login.html?plan=vip-prive" data-cta="plan_vip_prive" data-i18n="pl.wl">Join the waitlist</a></div>
+      <div class="pl-c gold"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kg">Guests</span><h4 class="pl-n">Privé Black</h4><div class="pl-p">US$299<small data-i18n="pl.yr"> / year</small></div><ul><li data-i18n="pl.b1">Everything in VIP Privé</li><li data-i18n="pl.b2">An AI concierge that plans and books your night</li><li data-i18n="pl.b3">48-hour presale and Black-only experiences</li><li data-i18n="pl.b4">Free date changes when the host allows it</li><li data-i18n="pl.b5">Priority support on WhatsApp</li></ul><a class="btn btn-p sm" href="login.html?plan=prive-black" data-cta="plan_prive_black" data-i18n="pl.wl">Join the waitlist</a></div>
+    </div>
     </div>
     <p class="pl-note" data-i18n="pl.n2">Prices in US dollars. In Colombia they are charged in pesos at the day's rate.</p>
   </div>
@@ -1405,9 +1532,8 @@ section.sec,section.zr,section.pin-sec{position:relative}
   <div class="wrap">
     <div class="final" id="final">
       <h2 data-i18n="fn.h">Your guests won't remember the checkout. They'll remember how you made them feel.</h2>
-      <p data-i18n="fn.p">We only earn when you sell: 5% per ticket and 12% per reservation, and your guests pay zero service fees. The only charge before your first sale is verification, US$25 per person, paid once when you publish your first event. Publish your event, yacht, table or court once, and we follow up with your guests so they come back.</p>
+      <p data-i18n="fn.p2">Publish your event, yacht, table or court once. We follow up with your guests so they come back.</p>
       <div class="cta"><a class="btn btn-p" data-href="login" href="login.html?next=create" data-cta="final_create" data-i18n="cta.create">Create my event</a><a class="btn btn-g" data-href="login" href="login.html" data-cta="final_signin" data-i18n="cta.signin">Sign in or sign up</a><a class="btn btn-g" href="#" data-wa data-cta="final_whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg><span data-i18n="fn.c">Write to us</span></a></div>
-      <div class="fapp"><p data-i18n="fa.p">The TIXxOS app for iPhone and Android is on the way.</p><div class="sbadges c"><!-- PENDIENTE: App Store / Google Play URLs. No links until the apps are published. --><span class="sbadge" role="link" aria-disabled="true" data-cta="store_apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.7zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small data-i18n="sb.a">Download on the</small><b>App Store</b></span></span><span class="sbadge" role="link" aria-disabled="true" data-cta="store_google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC05" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1 .6 1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.8-6.2z"/><path fill="#4285F4" d="M16.8 8.6 5 2.4c-.5-.3-1-.3-1.4-.1l9.8 9.7 3.4-3.4z"/></svg><span><small data-i18n="sb.g">GET IT ON</small><b>Google Play</b></span></span><em class="sbsoon" data-i18n="sb.s">Coming soon</em></div></div>
     </div>
   </div>
 </section>
@@ -1809,6 +1935,7 @@ var ES={
  "pl.n2":"Precios en dólares. En Colombia se cobran en pesos a la tasa del día.",
  "ft.h5":"Precios","ft.p1":"Comisiones: desde 5%","ft.p5":"Eventos por invitación: gratis","ft.p3":"Verificación: US$25, se cobra al publicar","ft.p2":"Membresías"
 };
+Object.assign(ES,{"fe.p2": "La gente olvida el precio y el checkout. Recuerda el atardecer a bordo, la canción en primera fila y la mesa donde la recibieron por su nombre.", "fc.more": "Toca para leer", "pl.tH": "Para anfitriones", "pl.tG": "Para invitados", "pl.s1": "por boleta", "pl.s2": "por reserva", "pl.s3": "cargo de servicio para invitados", "pl.s4": "eventos por invitación", "pl.allf": "Ver todas las comisiones por categoría", "pl.pk": "Verificación, Preferred y créditos de IA", "fn.p2": "Publica tu evento, yate, mesa o cancha una sola vez. Nosotros hacemos seguimiento a tus invitados para que vuelvan.", "tg.p": "Organizadores, venues, artistas, promotores, proveedores y patrocinadores trabajan juntos dentro de TIXxOS, con verificación y reglas claras para todos.", "pl.p": "Los invitados nunca pagan cargos de servicio y los anfitriones solo pagan cuando venden."});
 function L(){return T[lang]}
 
 /* ---------- region (v16): English shows the USA unless the visitor is in Colombia or picks Colombia. English never shows PSE or Nequi. ---------- */
@@ -1885,7 +2012,7 @@ navB[0].classList.add('on');
 $('#scanCam').style.backgroundImage='url('+A('scr-boat')+')';
 function sizePinSlot(){
   var mob=innerWidth<940;
-  var h=mob?Math.min(innerHeight*.5,430):Math.min(630,innerHeight-66-64);
+  var h=mob?Math.min(innerHeight*.42,360):Math.min(630,innerHeight-66-64);
   pinSlot.style.height=h+'px';pinSlot.style.width=(h*300/630)+'px';
 }
 /* sy = smoothed scroll position. Everything (position, spin, screen) is computed from sy, so motion has inertia
@@ -2316,5 +2443,45 @@ Q('.v11nav a').forEach(function(a){a.addEventListener('click',function(){var h=d
 <script id="v18cc">/* v18: country chips become round flag icons (tag by their text) */
 (function(){function tag(){var l=document.querySelectorAll('.cc:not(.us):not(.co)');for(var i=0;i<l.length;i++){var t=(l[i].textContent||'').trim();l[i].classList.add(t==='US'?'us':t==='CO'?'co':'zz')}}
 tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<script>
+/* v21: continuous aura (one fixed layer, moved by scroll), rolling experiences row, flip cards, membership tabs */
+(function(){
+  var RMv=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bl=[].slice.call(document.querySelectorAll('.aurora i'));
+  var cfg=[[.15,.10,.35],[.85,.55,.28],[.30,1.05,.42],[.75,1.45,.31],[.20,1.85,.38],[.80,2.25,.33]];
+  var ticking=false;
+  function paint(){ticking=false;var y=window.pageYOffset,vh=innerHeight,vw=innerWidth,span=vh*2.6;
+    bl.forEach(function(b,i){var c=cfg[i],yy=((c[1]*vh-y*c[2])%span+span)%span-vh*.55,xx=(c[0]+Math.sin(y/1400+i*1.7)*.12)*vw;
+      b.style.transform='translate3d('+xx.toFixed(1)+'px,'+yy.toFixed(1)+'px,0)'})}
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(paint)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);paint();
+  /* experiences row: rolls by itself, pauses while touched or hovered, can be dragged */
+  var row=document.getElementById('xpRow'),tr=document.getElementById('xpTrack');
+  if(row&&tr){
+    tr.innerHTML+=tr.innerHTML;[].forEach.call(tr.children,function(a,i){if(i>=tr.children.length/2){a.setAttribute('aria-hidden','true');a.tabIndex=-1}});
+    var paused=false,last=0,pos=0,down=false,sx=0,sp=0,moved=false,resume=0;
+    function half(){return tr.scrollWidth/2}
+    function step(t){var dt=last?Math.min(48,t-last):16;last=t;
+      if(!paused&&!down&&!RMv&&t>resume){pos=row.scrollLeft+dt*.045;if(pos>=half())pos-=half();row.scrollLeft=pos}
+      else if(row.scrollLeft>=half())row.scrollLeft-=half();
+      requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+    row.addEventListener('mouseenter',function(){paused=true});row.addEventListener('mouseleave',function(){paused=false});
+    row.addEventListener('touchstart',function(){resume=performance.now()+2500},{passive:true});
+    row.addEventListener('touchmove',function(){resume=performance.now()+2500},{passive:true});
+    row.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sp=row.scrollLeft;row.classList.add('drag')});
+    addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-sx;if(Math.abs(d)>4)moved=true;var v=sp-d;if(v<0)v+=half();row.scrollLeft=v});
+    addEventListener('pointerup',function(){if(down){down=false;row.classList.remove('drag')}});
+    row.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+  }
+  /* flip cards */
+  [].forEach.call(document.querySelectorAll('.fc'),function(c){c.addEventListener('click',function(){var on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})});
+  /* membership tabs */
+  var tabs=[].slice.call(document.querySelectorAll('.pl-tabs button'));
+  tabs.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-pl');
+    tabs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    [].forEach.call(document.querySelectorAll('.pl-pane'),function(p){p.classList.toggle('on',p.getAttribute('data-pane')===k)})})});
+})();
+</script>
 </body>
 </html>
