@@ -497,7 +497,7 @@ footer{padding:40px 0 100px;border-top:1px solid var(--line);margin-top:84px}
 }
 
 /* ---- v5 additions ---- */
-.zr{height:210vh;position:relative}
+.zr{height:165vh;position:relative}#live.zr{height:145vh}#live .zr-v,#payments .zr-v{transform-origin:100% 50%}
 .zr-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:56px}
 .zr-in>.wrap{width:100%}
 .zr-v{will-change:transform;transform-origin:50% 50%}
@@ -1131,17 +1131,28 @@ html{background:var(--bg)}body{background:transparent!important}
 .pl-more summary::after{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:600;transition:transform .3s}
 .pl-more[open] summary::after{transform:rotate(45deg)}
 .pl-more .pl-tw{margin-top:12px}
-#plans .pl-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px}
-#plans .pl-c{background:none!important;border:0!important;border-radius:0;padding:8px 30px 14px;box-shadow:none!important}
-#plans .pl-cols .pl-c+.pl-c{border-left:1px solid var(--line)!important}
-#plans .pl-c.gold{background:radial-gradient(70% 60% at 50% 30%,rgba(143,120,250,.16),transparent 75%)!important}
-#plans .pl-c ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:7px}
-#plans .pl-c li{position:relative;padding-left:22px;font-size:.9rem}
-#plans .pl-c li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid #93E9E0;border-bottom:2px solid #93E9E0;transform:rotate(-45deg)}
-#plans .pl-c .btn{align-self:flex-start}
-#plans .pl-more .pl-g{grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
-#plans .pl-more .pl-c{padding:8px 20px}
-#plans .pl-more .pl-c+.pl-c{border-left:1px solid var(--line)!important}
+#plans .pl-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+#plans .pl-c{position:relative;border-radius:24px;padding:26px 26px 24px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;background:color-mix(in srgb,var(--ink) 4%,transparent)!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#plans .pl-c.gold{border:1px solid transparent!important;background:linear-gradient(color-mix(in srgb,var(--bg) 82%,#5B3FD6),color-mix(in srgb,var(--bg) 88%,#5B3FD6)) padding-box,linear-gradient(135deg,#FFA6D3,#8F78FA 50%,#93E9E0) border-box!important;box-shadow:0 30px 80px -34px rgba(143,120,250,.65)!important}
+:root[data-theme=light] #plans .pl-c{background:rgba(255,255,255,.7)!important}
+:root[data-theme=light] #plans .pl-c.gold{background:linear-gradient(#fff,#F4F0FF) padding-box,linear-gradient(135deg,#FF8CC6,#7B5CF0 50%,#3CCFBF) border-box!important}
+#plans .pl-c ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px}
+#plans .pl-c li{position:relative;padding-left:24px;font-size:.92rem}
+#plans .pl-c li::before{content:"";position:absolute;left:2px;top:.38em;width:11px;height:6px;border-left:2px solid #93E9E0;border-bottom:2px solid #93E9E0;transform:rotate(-45deg)}
+:root[data-theme=light] #plans .pl-c li::before{border-color:#1E8C80}
+#plans .pl-c .btn{align-self:flex-start;margin-top:auto}
+.pl-banner{border-radius:26px;padding:26px 28px 18px;border:1px solid transparent;background:linear-gradient(color-mix(in srgb,var(--bg) 80%,#3a2a8c),color-mix(in srgb,var(--bg) 86%,#1d5c66)) padding-box,linear-gradient(120deg,rgba(255,166,211,.6),rgba(143,120,250,.6),rgba(147,233,224,.6)) border-box;box-shadow:0 30px 80px -40px rgba(91,63,214,.7)}
+:root[data-theme=light] .pl-banner{background:linear-gradient(#fff,#F3EFFF) padding-box,linear-gradient(120deg,#FF8CC6,#7B5CF0,#3CCFBF) border-box}
+.pl-bh{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.pl-bk{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;font-weight:700}
+.pl-bh b{font-size:1.25rem;letter-spacing:-.01em}
+.pl-banner .pl-more{margin:16px 0 0;border-top:1px solid var(--line)}
+.pl-banner .pl-more summary{display:inline-flex;padding:9px 16px;border-radius:999px;border:1px solid var(--line);margin-top:2px}
+.pl-pack{margin-top:40px}
+.pl-ph{display:flex;flex-direction:column;gap:4px;margin:0 0 16px;font-size:1.5rem;letter-spacing:-.02em}
+.pl-ph small{font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0}
+#plans .pl-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+#plans .pl-packs .pl-c{padding:22px}
 #plans .pl-note{font-size:.82rem;color:var(--muted)}
 
 /* final CTA: shorter */
@@ -1167,9 +1178,9 @@ html{background:var(--bg)}body{background:transparent!important}
   #control .bento{grid-template-columns:1fr 1fr;gap:28px 14px}
   #control .bx p{font-size:.8rem}
   .pl-sum{grid-template-columns:1fr 1fr;gap:14px}
-  #plans .pl-cols,#plans .pl-more .pl-g{grid-template-columns:1fr}
-  #plans .pl-cols .pl-c+.pl-c,#plans .pl-more .pl-c+.pl-c{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:20px;margin-top:8px}
-  #plans .pl-c{padding:8px 4px 14px}
+  #plans .pl-cols,#plans .pl-packs{grid-template-columns:1fr}
+  #plans .pl-c{padding:22px 20px}
+  .pl-banner{padding:22px 18px 14px}
   .pl-tw{overflow-x:auto}
   .mbar{display:flex!important;gap:8px}
   .mbar .btn{height:44px;font-size:.88rem}
@@ -1498,7 +1509,7 @@ html{background:var(--bg)}body{background:transparent!important}
 
     <div class="pl-tabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true" data-pl="h" data-i18n="pl.tH">For hosts</button><button type="button" role="tab" aria-selected="false" data-pl="g" data-i18n="pl.tG">For guests</button></div>
     <div class="pl-pane on" data-pane="h">
-      <div class="pl-sum"><div><b>5%</b><span data-i18n="pl.s1">per ticket</span></div><div><b>12%</b><span data-i18n="pl.s2">per reservation</span></div><div><b>0%</b><span data-i18n="pl.s3">service fee for guests</span></div><div><b data-i18n="pl.free">Free</b><span data-i18n="pl.s4">invitation-only events</span></div></div>
+      <div class="pl-banner"><div class="pl-bh"><span class="pl-bk" data-i18n="pl.bk">Host fees</span><b data-i18n="pl.bh">You only pay when you sell</b></div><div class="pl-sum"><div><b>5%</b><span data-i18n="pl.s1">per ticket</span></div><div><b>12%</b><span data-i18n="pl.s2">per reservation</span></div><div><b>0%</b><span data-i18n="pl.s3">service fee for guests</span></div><div><b data-i18n="pl.free">Free</b><span data-i18n="pl.s4">invitation-only events</span></div></div>
       <details class="pl-more" id="pl-fees"><summary data-i18n="pl.allf">See every fee by category</summary><div class="pl-tw"><table class="pl-t"><thead><tr><th data-i18n="pl.th1">Category</th><th data-i18n="pl.th2">Standard</th><th>Preferred</th></tr></thead><tbody>
       <tr><td data-i18n="pl.r1">Tickets: concerts, festivals, sports, theater and nightlife</td><td>5%</td><td>8%</td></tr>
       <tr><td data-i18n="pl.r2">Health and wellness events</td><td>5%</td><td>8%</td></tr>
@@ -1507,16 +1518,16 @@ html{background:var(--bg)}body{background:transparent!important}
       <tr><td data-i18n="pl.r5">Parks and attractions</td><td>10%</td><td>13%</td></tr>
       <tr><td data-i18n="pl.r6">Yachts, party buses and limos, VIP tables, beach clubs, hotels, tours, venues and wellness reservations</td><td>12%</td><td>15%</td></tr>
       <tr><td data-i18n="pl.r7">Free and invitation-only events (weddings, celebrations)</td><td data-i18n="pl.free">Free</td><td>—</td></tr>
-    </tbody></table></div><p class="pl-note" data-i18n="pl.n1">Guests pay no service fee. Card processing is covered by the host, and payouts are released after the event. Preferred adds 3 points for top, labeled placement, with no monthly fee.</p></details>
+    </tbody></table></div><p class="pl-note" data-i18n="pl.n1">Guests pay no service fee. Card processing is covered by the host, and payouts are released after the event. Preferred adds 3 points for top, labeled placement, with no monthly fee.</p></details></div>
       <div class="pl-g pl-cols">
       <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Pro</h4><div class="pl-p">US$9.99<small data-i18n="pl.mo"> / month</small></div><p class="pl-s" data-i18n="pl.pro.y">or US$99 a year</p><ul><li data-i18n="pl.o1">Video on your events and reservations</li><li data-i18n="pl.o2">Presales and dynamic pricing</li><li data-i18n="pl.o3">Sales analytics</li><li data-i18n="pl.o4">AI assistant included</li></ul><a class="btn btn-g sm" href="login.html?plan=pro" data-cta="plan_pro" data-i18n="pl.wl">Join the waitlist</a></div>
       <div class="pl-c gold"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Elite</h4><div class="pl-p">US$29.99<small data-i18n="pl.mo"> / month</small></div><p class="pl-s" data-i18n="pl.el.y">or US$299 a year</p><ul><li data-i18n="pl.l1">Everything in Pro</li><li data-i18n="pl.l2">Advanced AI powered by Claude</li><li data-i18n="pl.l3">CRM and team roles</li><li data-i18n="pl.l4">Advanced insights and AI-suggested pricing</li><li data-i18n="pl.l5">Priority support</li></ul><a class="btn btn-p sm" href="login.html?plan=elite" data-cta="plan_elite" data-i18n="pl.wl">Join the waitlist</a></div>
     </div>
-      <details class="pl-more" id="pl-pack"><summary data-i18n="pl.pk">Verification, Preferred and AI credits</summary><div class="pl-g">
+      <div class="pl-pack" id="pl-pack"><h3 class="pl-ph"><span data-i18n="pl.pk">Verification, Preferred and AI credits</span><small data-i18n="pl.pks">What you need to publish, and extras to stand out</small></h3><div class="pl-g pl-packs">
       <div class="pl-c gold" id="pl-verify"><span class="pl-k" data-i18n="pl.kv">Required to publish</span><h4 class="pl-n" data-i18n="pl.vn">Verification (KYC / KYB)</h4><div class="pl-p">US$25<small data-i18n="pl.pp"> / person</small></div><ul><li data-i18n="pl.k1">Charged once, at checkout, when you publish your first event or reservation</li><li data-i18n="pl.k2">Companies: US$25 for the business plus US$25 for each partner, all in one checkout</li><li data-i18n="pl.k3">Example: a company with 2 partners pays US$75</li><li data-i18n="pl.k4">Renewal: US$25</li><li data-i18n="pl.k5">Fill in every partner carefully: the total depends on it</li></ul><a class="btn btn-p sm" data-href="login" href="login.html?next=create" data-cta="plan_verify" data-i18n="cta.create">Create my event</a></div>
       <div class="pl-c"><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n">Preferred</h4><div class="pl-p">+3 pts<small data-i18n="pl.fee"> on your fee</small></div><ul><li data-i18n="pl.f1">No monthly fee</li><li data-i18n="pl.f2">Top placement, labeled Featured</li><li data-i18n="pl.f3">Home page and recommendations</li><li data-i18n="pl.f4">Included in city launch videos and campaigns</li></ul></div>
       <div class="pl-c"><em class="psoon" data-i18n="ps.s">Coming soon</em><span class="pl-k" data-i18n="pl.kh">Hosts</span><h4 class="pl-n" data-i18n="pl.an">AI credits</h4><div class="pl-p" data-i18n="pl.ap">Pay as you go</div><ul><li data-i18n="pl.a1">For AI agents, content and campaigns</li><li data-i18n="pl.a2">One total price at checkout</li><li data-i18n="pl.a3">Monthly credits included with Pro and Elite</li></ul></div>
-    </div></details>
+    </div></div>
     </div>
     <div class="pl-pane" data-pane="g">
       <div class="pl-g pl-cols">
@@ -1936,6 +1947,7 @@ var ES={
  "ft.h5":"Precios","ft.p1":"Comisiones: desde 5%","ft.p5":"Eventos por invitación: gratis","ft.p3":"Verificación: US$25, se cobra al publicar","ft.p2":"Membresías"
 };
 Object.assign(ES,{"fe.p2": "La gente olvida el precio y el checkout. Recuerda el atardecer a bordo, la canción en primera fila y la mesa donde la recibieron por su nombre.", "fc.more": "Toca para leer", "pl.tH": "Para anfitriones", "pl.tG": "Para invitados", "pl.s1": "por boleta", "pl.s2": "por reserva", "pl.s3": "cargo de servicio para invitados", "pl.s4": "eventos por invitación", "pl.allf": "Ver todas las comisiones por categoría", "pl.pk": "Verificación, Preferred y créditos de IA", "fn.p2": "Publica tu evento, yate, mesa o cancha una sola vez. Nosotros hacemos seguimiento a tus invitados para que vuelvan.", "tg.p": "Organizadores, venues, artistas, promotores, proveedores y patrocinadores trabajan juntos dentro de TIXxOS, con verificación y reglas claras para todos.", "pl.p": "Los invitados nunca pagan cargos de servicio y los anfitriones solo pagan cuando venden."});
+Object.assign(ES,{"pl.bk": "Comisiones para anfitriones", "pl.bh": "Solo pagas cuando vendes", "pl.pks": "Lo que necesitas para publicar y extras para destacar"});
 function L(){return T[lang]}
 
 /* ---------- region (v16): English shows the USA unless the visitor is in Colombia or picks Colombia. English never shows PSE or Nequi. ---------- */
@@ -2317,15 +2329,15 @@ function zrFrame(){
   ZR.forEach(function(z){
     if(mob||RM){z.p=(z.s.id==='payments'&&!RM)?payMobP:1;z.v.style.transform='';z.t.style.opacity='';z.t.style.transform='';if(z.s.id==='payments')split(z,RM?1:payMobP);return}
     var r=z.s.getBoundingClientRect(),span=r.height-innerHeight;
-    z.p=clamp(-r.top/Math.max(1,span*.8),0,1);
+    z.p=clamp(-r.top/Math.max(1,span*.55),0,1);
     if(r.bottom<-50||r.top>innerHeight+50)return;
     z.v.style.transform='none';
     var v=z.v.getBoundingClientRect(),c=z.i.getBoundingClientRect();
     var rt=c.top+20,rh=c.height;if(z.h){var hb=z.h.getBoundingClientRect().bottom+14;rh=c.bottom-hb;rt=hb}
-    var e=ease(z.p),s0=Math.max(1,Math.min(z.s.id==='payments'?1.3:1.65,rh*.88/v.height,c.width*.9/v.width));
+    var e=ease(z.p),s0=Math.max(1,Math.min(z.s.id==='zones'?1.25:z.s.id==='live'?1:1.1,rh*.88/v.height,c.width*.9/v.width));
     var dx=(c.left+c.width/2)-(v.left+v.width/2),dy=(rt+rh/2)-(v.top+v.height/2);
-    z.v.style.transform='translate('+(dx*(1-e)).toFixed(1)+'px,'+(dy*(1-e)).toFixed(1)+'px) scale('+lerp(s0,1,e).toFixed(4)+')';
-    var to=clamp((e-.5)/.45,0,1);z.t.style.opacity=to.toFixed(3);z.t.style.transform='translateY('+((1-to)*26).toFixed(1)+'px)';
+    var kx=z.s.id==='zones'?.35:0;z.v.style.transform='translate('+(dx*kx*(1-e)).toFixed(1)+'px,'+(dy*.25*(1-e)).toFixed(1)+'px) scale('+lerp(s0,1,e).toFixed(4)+')';
+    var to=z.s.id==='live'?1:clamp(.6+e,0,1);z.t.style.opacity=to.toFixed(3);z.t.style.transform='translateY('+((1-to)*26).toFixed(1)+'px)';
     if(z.s.id==='payments')split(z,z.p);
   });
 }
