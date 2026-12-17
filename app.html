@@ -514,6 +514,10 @@ img{display:block;max-width:100%}
 .prc{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:4px 20px 6px}
 .prc div{padding:10px 0;border-bottom:1px solid var(--line)}.prc b{display:block;font:800 1.7rem/1 var(--disp);background:var(--pill);-webkit-background-clip:text;background-clip:text;color:transparent}
 .prc small{display:block;color:var(--mut);font-size:.74rem;margin-top:4px;line-height:1.3}
+/* v22b: pricing boxed like the web fee banner */
+.prc{margin:6px 16px 8px;padding:10px 18px 8px;border-radius:22px;border:1px solid transparent;background:linear-gradient(color-mix(in srgb,var(--bg) 80%,#3a2a8c),color-mix(in srgb,var(--bg) 86%,#1d5c66)) padding-box,linear-gradient(120deg,rgba(255,166,211,.6),rgba(143,120,250,.6),rgba(147,233,224,.6)) border-box;box-shadow:0 24px 60px -36px rgba(91,63,214,.7)}
+[data-theme=light] .prc{background:linear-gradient(#fff,#F3EFFF) padding-box,linear-gradient(120deg,#FF8CC6,#7B5CF0,#3CCFBF) border-box}
+.prc div:nth-last-child(-n+2){border-bottom:0}
 </style>
 </head>
 <body>
