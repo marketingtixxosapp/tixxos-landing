@@ -1,0 +1,16 @@
+{
+  "name": "TIXxOS",
+  "short_name": "TIXxOS",
+  "description": "Live the plan. Or create it. Prototype of the TIXxOS app (simulated).",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07060D",
+  "theme_color": "#07060D",
+  "icons": [
+    {"src": "assets/app-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

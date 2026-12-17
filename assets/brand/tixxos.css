@@ -1,0 +1,332 @@
+/* ==========================================================================
+   TIXxOS · "Liquid X" brand layer  (v1 · 2026-12-14)
+   Loaded LAST on every page. It only restyles: no markup, content or logic
+   depends on it. Remove the <link> to fall back to the previous look.
+
+   System
+   - Spectrum (from the logo, unchanged): magenta #FA0383 · fuchsia #F907DC ·
+     violet #850AFB · electric #0829FB · cyan #01FBFE. Ember #FF5A3C only
+     inside thermal gradients.
+   - Surfaces: Void #07060D (dark) / Paper #F4F2F7 (light). Quiet sections
+     stay flat; loud moments get a thermal X-field or a Blender render.
+   - Type: Bricolage Grotesque (display) · Inter (UI/body) · JetBrains Mono
+     (labels, data, eyebrows).
+   - Texture: one shared analog grain layer.
+   ========================================================================== */
+
+:root{
+  --tx-magenta:#FA0383;--tx-fuchsia:#F907DC;--tx-violet:#850AFB;--tx-electric:#0829FB;--tx-cyan:#01FBFE;--tx-ember:#FF5A3C;
+  --tx-void:#07060D;--tx-paper:#F4F2F7;
+  --tx-spectrum:linear-gradient(100deg,#FA0383 0%,#F907DC 22%,#850AFB 48%,#0829FB 74%,#01FBFE 100%);
+  --tx-thermal:linear-gradient(100deg,#0829FB 0%,#850AFB 34%,#F907DC 58%,#FA0383 76%,#FF5A3C 100%);
+  --tx-action:linear-gradient(100deg,#E1007A 0%,#B10CEB 40%,#6A14F5 68%,#2A3BFF 100%);
+  --tx-display:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+  --tx-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --tx-ease:cubic-bezier(.22,1,.36,1);
+  /* legacy variable names used across the pages, re-pointed to the new palette */
+  --sky:#2A6BFF;--cyan:#01D8F0;--indigo:#0829FB;--violet:#850AFB;--rose:#FA0383;
+  --btn:var(--tx-action);
+  --grad:linear-gradient(125deg,#850AFB 0%,#0829FB 100%);
+  --neon:var(--tx-spectrum);
+}
+:root[data-theme=dark]{
+  --bg:#07060D;--bg2:#0D0B18;--card:#100E1D;
+  --surf:#100E1D;--surf2:#17142A;--line:rgba(235,225,255,.10);
+  --ink:#F6F3FC;--muted:#A6A1C2;--chip:rgba(255,255,255,.06);
+  --hdr:rgba(7,6,13,.78);--accent:#3FF3FF;--eye:#FF6CC4;
+  --shadow:0 30px 70px -30px rgba(0,0,0,.85);--grid:rgba(255,255,255,.06);
+  --tx-glass:rgba(18,14,34,.58);--tx-glass-line:rgba(255,255,255,.14);
+  --tx-grain:.16;--tx-field-opacity:1;
+}
+:root[data-theme=light]{
+  --bg:#F4F2F7;--bg2:#ECE8F3;--card:#FFFFFF;
+  --surf:#FFFFFF;--surf2:#F7F5FA;--line:#E3DEEC;
+  --ink:#0B0A14;--muted:#5C5873;--chip:#EEEAF6;
+  --hdr:rgba(244,242,247,.84);--accent:#5A14D9;--eye:#C2006A;
+  --shadow:0 26px 60px -30px rgba(40,20,80,.32);--grid:rgba(11,10,20,.06);
+  --tx-glass:rgba(255,255,255,.62);--tx-glass-line:rgba(255,255,255,.9);
+  --tx-grain:.09;--tx-field-opacity:.95;
+}
+
+/* ---------------------------------------------------------------- base */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-feature-settings:"ss01","cv11"}
+body::before{background:none!important;opacity:1!important}
+/* analog grain over everything (decorative, never intercepts input) */
+body::after{content:"";position:fixed;inset:-50%;z-index:2147483000;pointer-events:none;background:url("fx/grain.png");background-size:180px;opacity:var(--tx-grain);mix-blend-mode:overlay;animation:tx-grain 1.2s steps(4) infinite}
+:root[data-theme=light] body::after{mix-blend-mode:multiply;opacity:calc(var(--tx-grain) * .7)}
+@keyframes tx-grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}100%{transform:translate(0,0)}}
+::selection{background:#F907DC;color:#fff}
+
+/* ---------------------------------------------------------------- type */
+h1,h2,h3,.final h2,.hero h1,.card h1{font-family:var(--tx-display);font-weight:800;letter-spacing:-.028em;font-optical-sizing:auto}
+h1{line-height:.92}
+h2{line-height:.98;font-size:clamp(2rem,4vw,3.25rem)}
+h3,h4{letter-spacing:-.03em}
+.hero h1,main .hero h1{font-size:clamp(2.9rem,7.2vw,6rem)}
+.eyebrow,.eyb,.pt .num,.kd,.tag,.lbl{font-family:var(--tx-mono)}
+.eyebrow,.eyb{font-weight:500!important;font-size:.7rem;letter-spacing:.18em;color:var(--eye);display:inline-flex;align-items:center;gap:9px}
+.eyebrow::before,.eyb::before{content:"";width:13px;height:10px;flex:none;background:var(--tx-spectrum);-webkit-mask:url("fx/x-mark.svg") center/contain no-repeat;mask:url("fx/x-mark.svg") center/contain no-repeat}
+.lead{color:var(--muted)}
+/* signature "molten" gradient text: slowly flowing spectrum */
+.gt,.hero h1 em,.card h1 em{background:linear-gradient(100deg,#FA0383,#F907DC 20%,#850AFB 40%,#0829FB 60%,#01FBFE 78%,#FA0383)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:tx-flow 9s linear infinite;font-style:normal;padding-right:.04em}
+@keyframes tx-flow{to{background-position:-240% 0}}
+
+/* ---------------------------------------------------------------- buttons */
+.btn{border-radius:999px;font-weight:700;letter-spacing:-.01em;isolation:isolate;overflow:hidden;position:relative}
+.btn-p{background:var(--tx-action)!important;color:#fff!important;box-shadow:0 14px 34px -16px rgba(177,12,235,.9),inset 0 1px 0 rgba(255,255,255,.28)!important;border:0}
+.btn-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(1,251,254,.45) 52%,transparent 66%);transform:translateX(-120%);transition:transform .8s var(--tx-ease)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(250,3,131,.75),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.btn-p:hover::after{transform:translateX(120%)}
+.btn-p:focus-visible,.btn-g:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-g{background:transparent;border:1px solid var(--line);color:var(--ink);backdrop-filter:none}
+.btn-g:hover{background:var(--chip);border-color:transparent;box-shadow:inset 0 0 0 1px rgba(249,7,220,.55),0 0 0 1px rgba(1,251,254,.0)}
+.final .btn-p,.final .btn-p:hover{background:#fff!important;color:#0B0A14!important}
+
+/* chips / toggles / pills */
+.tog{background:var(--chip);border-color:var(--line)}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mth.on,.pin-nav button.on b{background:var(--tx-action)!important}
+.mth.on{box-shadow:0 10px 24px -12px rgba(177,12,235,.9)}
+.note::before{background:var(--tx-ember)}
+
+/* ---------------------------------------------------------------- header */
+.hdr.scrolled,header.top{background:var(--hdr);border-color:var(--line)}
+.nav a,.top nav a{transition:color .2s}
+.logo img,header .lg img{filter:none}
+
+/* ---------------------------------------------------------------- floating cards: smoked glass with an iridescent edge */
+.float,.chip,.bub,.ntf{background:var(--tx-glass)!important;color:var(--ink)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--tx-glass-line);box-shadow:0 24px 50px -24px rgba(0,0,0,.6)!important}
+.float small,.chip small,.bub small{color:var(--muted)!important}
+.float::before,.chip::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--tx-spectrum);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.float .ic,.chip .ic{border-radius:10px}
+
+/* ---------------------------------------------------------------- landing hero (index) */
+.hero-bg div{display:none!important}
+.hero-bg{z-index:-1}
+.hero-bg::before{content:"";position:absolute;inset:0;background:url("fields/field-hero-dark.webp") 70% 50%/cover no-repeat;opacity:var(--tx-field-opacity);animation:tx-breathe 18s ease-in-out infinite alternate;will-change:transform}
+:root[data-theme=light] .hero-bg::before{background-image:url("fields/field-hero-light.webp")}
+.hero-bg::after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 30%,transparent 58%),linear-gradient(180deg,transparent 55%,var(--bg) 97%)!important}
+@keyframes tx-breathe{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-1.5%,1%,0)}}
+.gal{opacity:.22!important;filter:saturate(1.1)}
+.hero .lead{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.trust svg{color:var(--tx-cyan)}
+:root[data-theme=light] .trust svg{color:var(--accent)}
+.dl{background:#2BF0A0}
+
+/* 3D objects placed by tixxos-fx.js around the hero phone */
+.tx-obj{position:absolute;pointer-events:none;z-index:31;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));will-change:transform;user-select:none}
+:root[data-theme=light] .tx-obj{filter:drop-shadow(0 26px 30px rgba(60,20,120,.22))}
+.tx-obj img{width:100%;height:auto;display:block;animation:tx-float 9s ease-in-out infinite}
+.tx-obj.b img{animation-duration:11s;animation-delay:-4s}
+.tx-obj.c img{animation-duration:13s;animation-delay:-7s}
+@keyframes tx-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+/* ---------------------------------------------------------------- marquee → editorial type band */
+.mq{background:transparent;border-color:var(--line);padding:18px 0}
+.mq-t{font-family:var(--tx-display);font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.04em;color:var(--ink)}
+.mq-t span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--ink) 70%,transparent)}
+.mq-t span::after{width:22px;height:16px;border-radius:0;background:var(--tx-spectrum);-webkit-mask:url("fx/x-mark.svg") center/contain no-repeat;mask:url("fx/x-mark.svg") center/contain no-repeat}
+
+/* ---------------------------------------------------------------- how it works (quiet) */
+.pt .num{color:var(--eye);font-weight:500}
+.pin-nav button{border-color:var(--line);background:transparent}
+.pin-nav button:hover{border-color:rgba(249,7,220,.6)}
+
+/* ---------------------------------------------------------------- section heads get a sculptural object (decorative) */
+.tx-ico{display:block;width:84px;height:84px;margin:0 0 6px -8px;background:center/contain no-repeat;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.head.c .tx-ico{margin-left:auto;margin-right:auto}
+
+/* ---------------------------------------------------------------- zones */
+.vmap{background:var(--surf)!important;border-color:var(--line)!important}
+.stg{background:var(--tx-spectrum)!important;font-family:var(--tx-mono);box-shadow:0 12px 34px -12px rgba(249,7,220,.7)!important}
+.zt[data-z=vip]{background:linear-gradient(135deg,#850AFB,#3D1BF6)!important}
+.zt[data-z=gen]{background:linear-gradient(135deg,#0829FB,#01B8F0)!important}
+.zt.bl{background:linear-gradient(160deg,#FA0383,#850AFB)!important}
+.zt.br{background:linear-gradient(200deg,#FA0383,#850AFB)!important}
+.zt[data-z=tab]{background:linear-gradient(90deg,#FF5A3C,#FA0383 60%,#F907DC)!important}
+.zpanel{background:var(--surf)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.zpanel .zp-h small,.zpanel .note,.zs span,.comps{color:var(--muted)!important}
+.zs div{border-color:var(--line)!important}
+.ring .bgc{stroke:var(--chip)!important}
+
+/* ---------------------------------------------------------------- live sales = loud moment (thermal band behind) */
+#live{isolation:isolate}
+#live::before{content:"";position:absolute;inset:6% 0;z-index:-1;background:url("fields/field-band-dark.webp") center/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+:root[data-theme=light] #live::before{background-image:url("fields/field-band-light.webp");opacity:.6}
+.lcard{background:color-mix(in srgb,var(--surf) 86%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.kpi{background:var(--surf2)}
+.kpi b{font-family:var(--tx-display);font-size:1.12rem;letter-spacing:-.03em}
+
+/* ---------------------------------------------------------------- door / reservations / control / follow */
+.dchip,.mth,.soc,.faq details{background:var(--surf);border-color:var(--line)}
+.dchip svg{color:var(--tx-fuchsia)}
+.soc:hover{border-color:rgba(249,7,220,.55)}
+.faq details[open]{border-color:color-mix(in srgb,var(--tx-violet) 50%,var(--line))}
+.faq summary::after{color:var(--eye)}
+
+/* ---------------------------------------------------------------- final CTA = Blender ribbons crossing into an X */
+.final{background:#07060D url("3d/ribbons-dark.webp") 62% 50%/cover no-repeat!important;color:#fff;border:1px solid rgba(255,255,255,.08);padding:84px 28px!important}
+.final::before{background:radial-gradient(70% 90% at 50% 50%,rgba(7,6,13,.72),rgba(7,6,13,.25) 70%,transparent)!important}
+.final h2{font-size:clamp(2.4rem,6vw,4.6rem)!important;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.final .btn-g{background:rgba(7,6,13,.45)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme=light] .final{background-color:#F4F2F7!important;background-image:url("3d/ribbons-light.webp")!important;color:#0B0A14;border-color:var(--line)}
+:root[data-theme=light] .final::before{background:radial-gradient(70% 90% at 50% 50%,rgba(244,242,247,.82),rgba(244,242,247,.3) 70%,transparent)!important}
+:root[data-theme=light] .final h2{text-shadow:none}
+:root[data-theme=light] .final .btn-p{background:var(--tx-action)!important;color:#fff!important}
+:root[data-theme=light] .final .btn-g{background:rgba(255,255,255,.6)!important;color:#0B0A14!important;border-color:rgba(11,10,20,.18)!important}
+
+/* ---------------------------------------------------------------- footer: thermal hairline */
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--tx-thermal);opacity:.9}
+
+/* ==========================================================================
+   Inner pages (events / wallet / organizer / login)
+   ========================================================================== */
+main .hero::before{background:url("fields/field-strip-dark.webp") 80% 40%/cover no-repeat!important;opacity:.95;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+:root[data-theme=light] main .hero::before{background-image:url("fields/field-strip-light.webp")!important}
+main .hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem)!important;font-weight:800!important;line-height:.95!important}
+.ec{background:var(--surf);border-color:var(--line);border-radius:22px}
+.ec:hover{box-shadow:0 30px 60px -30px rgba(133,10,251,.55),0 0 0 1px rgba(249,7,220,.35)}
+.ec .dt{background:#0B0A14!important;color:#fff!important;font-family:var(--tx-display);border-radius:12px}
+.ec .dt small{color:#FF6CC4!important;font-family:var(--tx-mono)}
+:root[data-theme=light] .ec .dt{background:#fff!important;color:#0B0A14!important}
+:root[data-theme=light] .ec .dt small{color:#C2006A!important}
+.ec .b h4,.ec h4{font-family:var(--tx-display);letter-spacing:-.03em}
+.empty b{font-family:var(--tx-display);font-size:1.4rem!important;letter-spacing:-.03em}
+.empty::before{content:"";display:block;width:120px;height:120px;margin:0 auto 14px;background:url("3d/obj-pin.webp") center/contain no-repeat}
+#pane .empty::before{background-image:url("3d/obj-ticket.webp")}
+.tabbar{background:color-mix(in srgb,var(--card) 82%,transparent)!important}
+
+/* wallet + organizer portal: quiet functional pages, one thermal strip at the top */
+main.wrap{position:relative;isolation:isolate}
+main.wrap:has(> .ph1)::before,main.wrap:has(> div > div > .ph1)::before{content:"";position:absolute;z-index:-1;top:-66px;right:calc(50% - 50vw);width:min(900px,70vw);height:380px;background:url("fields/field-strip-dark.webp") 85% 40%/cover no-repeat;opacity:.9;-webkit-mask-image:radial-gradient(120% 100% at 100% 0,#000 30%,transparent 72%);mask-image:radial-gradient(120% 100% at 100% 0,#000 30%,transparent 72%);pointer-events:none}
+:root[data-theme=light] main.wrap:has(> .ph1)::before,:root[data-theme=light] main.wrap:has(> div > div > .ph1)::before{background-image:url("fields/field-strip-light.webp")}
+.ph1{font-family:var(--tx-display);font-weight:800!important;letter-spacing:-.035em!important;font-size:clamp(2.2rem,4.6vw,3.4rem)!important;line-height:.95}
+.tabs button.on{border-image:var(--tx-spectrum) 1;border-bottom-width:2px}
+.dbar{font-family:var(--tx-mono);font-size:.72rem!important}
+
+/* login visual: molten X field behind the phone */
+.vis{background:#07060D!important}
+.vis::before{background:url("fields/field-login-dark.webp") center/cover no-repeat!important}
+.vis::after{background:linear-gradient(180deg,rgba(7,6,13,.78),rgba(7,6,13,.15) 34%,transparent 60%)!important;-webkit-mask-image:none!important;mask-image:none!important}
+/* the visual panel is a dark stage in both themes so its white copy stays readable */
+:root[data-theme=light] .vis{background:#07060D!important}
+.card{border-radius:28px;background:var(--surf)}
+.card .lg{filter:none}
+
+/* modals / sheets / toasts keep their structure; only surfaces follow tokens */
+.md{background:rgba(7,6,13,.6)}
+.mdc{background:var(--card)}
+
+/* ---------------------------------------------------------------- page loader (added by tixxos-fx.js) */
+.tx-load{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:var(--bg);transition:opacity .5s var(--tx-ease),visibility .5s}
+.tx-load.done{opacity:0;visibility:hidden}
+.tx-load i{width:64px;height:46px;background:var(--tx-spectrum);background-size:300% 100%;-webkit-mask:url("fx/x-mark.svg") center/contain no-repeat;mask:url("fx/x-mark.svg") center/contain no-repeat;animation:tx-flow 1.4s linear infinite,tx-pulse 1.4s var(--tx-ease) infinite}
+@keyframes tx-pulse{0%,100%{transform:scale(.9) rotate(-6deg)}50%{transform:scale(1.04) rotate(4deg)}}
+
+/* reveal on scroll */
+.tx-rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--tx-ease),transform .9s var(--tx-ease),filter .9s var(--tx-ease)}
+.tx-rv.in{opacity:1;transform:none;filter:none}
+
+@media (max-width:940px){
+  .hero-bg::before{background-image:url("fields/field-hero-portrait-dark.webp");background-position:50% 100%}
+  :root[data-theme=light] .hero-bg::before{background-image:url("fields/field-hero-portrait-light.webp")}
+  .hero-bg::after{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 30%,transparent 55%,var(--bg) 98%)!important}
+  .final{background-image:url("3d/ribbons-dark-portrait.webp")!important;background-position:50% 50%!important}
+  :root[data-theme=light] .final{background-image:url("3d/ribbons-light-portrait.webp")!important}
+  .tx-obj.c{display:none}
+}
+@media (max-width:600px){
+  .tx-obj{transform:scale(.8)}
+  .tx-ico{width:64px;height:64px}
+  .mq-t{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after,.hero-bg::before,.gt,.tx-obj img,.tx-load i{animation:none!important}
+  .tx-rv{opacity:1;transform:none;filter:none;transition:none}
+  .btn-p::after{display:none}
+}
+
+/* ==========================================================================
+   v2 "Aura" calm pass (2026-12-14, after owner feedback: too loud, no X motif)
+   Softer spectrum (lilac, soft cyan, blush on near-black), organic liquid
+   fields instead of X fields, no X marks, pastel buttons, quieter glows.
+   Everything above stays as fallback; these rules win.
+   ========================================================================== */
+:root{
+  --tx-spectrum:linear-gradient(100deg,#FFA6D3 0%,#C9BEFF 38%,#8F78FA 62%,#93E9E0 100%);
+  --tx-thermal:linear-gradient(100deg,#33239A 0%,#6E52E8 35%,#B9ABFF 62%,#93E9E0 82%,#FFA6D3 100%);
+  --neon:var(--tx-spectrum);
+  --rose:#FF8CC6;--violet:#7A5CF0;--indigo:#4B36C9;--cyan:#8FE3DA;--sky:#8F78FA;
+  --grad:linear-gradient(125deg,#4B36C9 0%,#7A5CF0 100%);
+}
+:root[data-theme=dark]{
+  --tx-action:linear-gradient(100deg,#DCD4FF 0%,#FFC6E2 55%,#B8F1EA 100%);--tx-action-ink:#0B0A14;
+  --tx-glow:rgba(185,171,255,.35);
+  --accent:#A8EEE7;--eye:#C9BEFF;--tx-grain:.13;
+}
+:root[data-theme=light]{
+  --tx-action:linear-gradient(100deg,#2B1E78 0%,#5B3FD6 100%);--tx-action-ink:#FFFFFF;
+  --tx-glow:rgba(75,54,201,.28);
+  --accent:#4B36C9;--eye:#5B3FD6;--tx-grain:.07;
+}
+:root{--btn:var(--tx-action)}
+::selection{background:#C9BEFF;color:#0B0A14}
+
+/* no X motif: eyebrows and marquee use a soft dot */
+.eyebrow::before,.eyb::before{width:7px;height:7px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--tx-spectrum)}
+.mq-t span::after{width:8px;height:8px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--tx-spectrum);opacity:.8}
+.mq-t span:nth-child(even){-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 45%,transparent)}
+
+/* gradient words: soft, slow */
+.gt,.hero h1 em,.card h1 em{background:linear-gradient(100deg,#C9BEFF,#FFB1D7 30%,#A8EEE7 62%,#C9BEFF)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation-duration:22s}
+:root[data-theme=light] .gt,:root[data-theme=light] .hero h1 em,:root[data-theme=light] .card h1 em{background:linear-gradient(100deg,#4B36C9,#A3317A 35%,#1F7F78 65%,#4B36C9)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+/* buttons: pastel pill on dark, deep violet on light */
+.btn-p,.mth.on,.pin-nav button.on b{background:var(--tx-action)!important}
+.btn-p{color:var(--tx-action-ink)!important;box-shadow:0 12px 30px -18px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.btn-p:hover{box-shadow:0 16px 34px -16px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.btn-p::after{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%)}
+.mth.on{box-shadow:0 10px 24px -14px var(--tx-glow);color:var(--tx-action-ink)}
+.btn-g:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eye) 55%,transparent)}
+.final .btn-p,.final .btn-p:hover{background:var(--tx-action)!important;color:var(--tx-action-ink)!important}
+
+/* quieter edges and glows */
+.float::before,.chip::before{opacity:.28}
+.float,.chip,.bub,.ntf{-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
+.stg{background:linear-gradient(100deg,#6E52E8,#8F78FA)!important;box-shadow:0 10px 26px -14px var(--tx-glow)!important;color:#fff!important}
+.zt[data-z=vip]{background:linear-gradient(135deg,#5B3FD6,#33239A)!important}
+.zt[data-z=gen]{background:linear-gradient(135deg,#4B36C9,#3E8E9E)!important}
+.zt.bl{background:linear-gradient(160deg,#B0558F,#5B3FD6)!important}
+.zt.br{background:linear-gradient(200deg,#B0558F,#5B3FD6)!important}
+.zt[data-z=tab]{background:linear-gradient(90deg,#C26A9C,#8F78FA)!important}
+.dchip svg{color:var(--eye)}
+.soc:hover{border-color:color-mix(in srgb,var(--eye) 55%,transparent)}
+.pin-nav button:hover{border-color:color-mix(in srgb,var(--eye) 60%,transparent)}
+.ec:hover{box-shadow:0 30px 60px -34px var(--tx-glow),0 0 0 1px color-mix(in srgb,var(--eye) 35%,transparent)}
+.ec .dt small{color:var(--eye)!important}
+:root[data-theme=light] .ec .dt small{color:#5B3FD6!important}
+.trust svg{color:var(--accent)}
+footer::before{opacity:.6}
+.tx-ico{filter:saturate(.75) drop-shadow(0 14px 18px rgba(0,0,0,.3))}
+.gal{opacity:.14!important;filter:saturate(.8)}
+
+/* hero + final CTA: organic aura fields (no ribbons) */
+.hero-bg::before{animation-duration:26s}
+.final{background:#08070E url("fields/field-band-dark.webp") 50% 50%/cover no-repeat!important}
+.final::before{background:radial-gradient(60% 70% at 50% 50%,rgba(8,7,14,.82),rgba(8,7,14,.35) 70%,transparent)!important}
+:root[data-theme=light] .final{background-color:#F5F3F8!important;background-image:url("fields/field-band-light.webp")!important}
+:root[data-theme=light] .final .btn-p{background:var(--tx-action)!important;color:var(--tx-action-ink)!important}
+#live::before{opacity:.4}
+
+/* loader: soft breathing orb instead of an X */
+.tx-load i{width:46px;height:46px;border-radius:50%;-webkit-mask:none;mask:none;background:radial-gradient(circle at 35% 30%,#fff,#C9BEFF 35%,#8F78FA 60%,#93E9E0);animation:tx-orb 1.4s var(--tx-ease) infinite}
+@keyframes tx-orb{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+
+@media (max-width:940px){
+  .final{background-image:url("fields/field-hero-portrait-dark.webp")!important}
+  :root[data-theme=light] .final{background-image:url("fields/field-hero-portrait-light.webp")!important}
+}
+@media (max-width:700px){
+  main .hero::before{opacity:.5!important;background-position:100% 0!important}
+}
