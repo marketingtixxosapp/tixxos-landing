@@ -495,6 +495,26 @@ img{display:block;max-width:100%}
 [data-theme=light] .auth .bgfade{background:linear-gradient(to bottom,transparent,rgba(244,242,247,.85) 45%,#F4F2F7)}
 .auth .intro>*{position:relative}.auth .intro>.bgfade{position:absolute}.auth .intro>.prog,.auth .intro>.skp{position:absolute;z-index:6}
 </style>
+<style id="v22web">
+/* v22: same look as the web v21: one continuous aurora moved by scroll, 3D experience icons rolling, lighter cards */
+.view,[data-theme=light] .view{background:none!important}
+.aurora{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.views{z-index:1}
+.aurora i{position:absolute;left:0;top:0;width:120vmax;height:120vmax;max-width:900px;max-height:900px;margin:-450px 0 0 -450px;border-radius:50%;will-change:transform;opacity:.55;background:radial-gradient(closest-side,var(--ac) 0%,color-mix(in srgb,var(--ac) 45%,transparent) 38%,transparent 72%)}
+@media(max-width:860px){.aurora i{width:130vw;height:130vw;margin:-65vw 0 0 -65vw}}
+.aurora i:nth-child(1){--ac:#5B3FD6}.aurora i:nth-child(2){--ac:#2F7F86}.aurora i:nth-child(3){--ac:#8F3F8F}.aurora i:nth-child(4){--ac:#3D2FA8}.aurora i:nth-child(5){--ac:#6E4FE0}
+[data-theme=light] .aurora i{opacity:.32}
+[data-theme=light] .aurora i:nth-child(1){--ac:#B9A8FF}[data-theme=light] .aurora i:nth-child(2){--ac:#9FE6DC}[data-theme=light] .aurora i:nth-child(3){--ac:#FFB3D6}[data-theme=light] .aurora i:nth-child(4){--ac:#C9BEFF}[data-theme=light] .aurora i:nth-child(5){--ac:#A894FF}
+.xprow{overflow-x:auto;scrollbar-width:none;padding:6px 0 4px;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.xprow::-webkit-scrollbar{display:none}
+.xptr{display:flex;gap:6px;width:max-content;padding:0 14px}
+.xpi{display:grid;justify-items:center;gap:4px;width:84px;text-align:center;font-size:.7rem;font-weight:700;line-height:1.2;user-select:none}
+.xpi img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(91,63,214,.4));pointer-events:none;transition:transform .25s}
+.xpi:active img{transform:scale(.92)}
+.prc{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:4px 20px 6px}
+.prc div{padding:10px 0;border-bottom:1px solid var(--line)}.prc b{display:block;font:800 1.7rem/1 var(--disp);background:var(--pill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prc small{display:block;color:var(--mut);font-size:.74rem;margin-top:4px;line-height:1.3}
+</style>
 </head>
 <body>
 <div class="stage">
@@ -513,6 +533,7 @@ img{display:block;max-width:100%}
  <div class="dev"><div class="scr" id="app">
   <div class="island"></div>
   <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="views">
    <section class="view on" id="v-explore"></section>
    <section class="view" id="v-detail"></section>
@@ -1066,6 +1087,33 @@ document.addEventListener('input',function(e){var i=e.target;if(!i.hasAttribute|
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='auE'){var b=document.querySelector('[data-au=sendcode]');if(b)b.click()}});
 /* theme/lang buttons re-render the account view and keep the current tab */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme],[data-lang]');if(!b)return;setTimeout(function(){rAcct();drawTabs();if(b.hasAttribute('data-lang')){rBuild();show(st.tab)}},0)});
+
+
+/* v22: aurora follows the scroll of the visible screen (like the web) */
+(function(){var RMv=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,bl=[].slice.call(document.querySelectorAll('.aurora i')),cfg=[[.15,.10,.35],[.85,.55,.28],[.30,1.05,.42],[.75,1.45,.31],[.20,1.85,.38]],tk=false;
+ function paint(){tk=false;var v=document.querySelector('.view.on'),y=v?v.scrollTop:0,r=$('#app').getBoundingClientRect(),vh=r.height,vw=r.width,span=vh*2.6;
+  bl.forEach(function(b,i){var c=cfg[i],yy=((c[1]*vh-y*c[2])%span+span)%span-vh*.55,xx=(c[0]+Math.sin(y/1400+i*1.7)*.12)*vw;b.style.transform='translate3d('+xx.toFixed(1)+'px,'+yy.toFixed(1)+'px,0)'})}
+ function req(){if(!tk){tk=true;requestAnimationFrame(paint)}}
+ document.addEventListener('scroll',req,true);addEventListener('resize',req);document.addEventListener('click',function(){setTimeout(req,60)});paint()})();
+/* v22: 3D experiences row on Explore (rolls by itself, drag or swipe, tap to filter) */
+var XP=[['yacht','boat','res'],['vip','club','res'],['beach','beach','res'],['concert','live','ev'],['dining','food','res'],['court','court','res'],['bus','bus','ev'],['private','party','ev'],['wellness','','res'],['hotel','','res'],['tours','boat','ev'],['pool','beach','res']];
+function xpT(){return lang==='es'?['Yates','Mesas VIP','Beach clubs','Conciertos','Restaurantes','Canchas','Party bus','Eventos privados','Bienestar','Hoteles','Tours','Pasadías']:['Yachts','VIP tables','Beach clubs','Concerts','Dining','Courts','Party bus','Private events','Wellness','Hotels','Tours','Day clubs']}
+function xpHTML(){var n=xpT(),one=XP.map(function(x,i){return '<button class="xpi" data-xp="'+i+'"><img src="'+A('xp-'+x[0])+'" alt="">'+n[i]+'</button>'}).join('');return '<div class="xprow" id="xpRow"><div class="xptr">'+one+one+'</div></div>'}
+(function(){var _re=rExplore;rExplore=function(){_re();var v=$('#v-explore'),anchor=v&&v.querySelector('.sec');if(!anchor||v.querySelector('#xpRow'))return;var d=document.createElement('div');d.innerHTML=xpHTML();anchor.parentNode.insertBefore(d.firstChild,anchor);xpRoll()}})();
+function xpRoll(){var row=$('#xpRow');if(!row||row._r)return;row._r=1;var down=false,sx=0,sp=0,moved=false,resume=0,last=0;
+ function half(){return row.firstChild.scrollWidth/2}
+ (function step(t){if(!document.body.contains(row))return;var dt=last?Math.min(48,t-last):16;last=t;if(!down&&t>resume&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var p=row.scrollLeft+dt*.04;if(p>=half())p-=half();row.scrollLeft=p}requestAnimationFrame(step)})(0);
+ row.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sp=row.scrollLeft;resume=performance.now()+2500});
+ row.addEventListener('pointermove',function(e){if(!down||e.pointerType!=='mouse')return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;row.scrollLeft=sp-dx}});
+ addEventListener('pointerup',function(){if(down){down=false;resume=performance.now()+2500}});
+ row.addEventListener('touchstart',function(){resume=performance.now()+3000},{passive:true});
+ row.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xp]');if(!b)return;var x=XP[+b.getAttribute('data-xp')];
+ if(x[2]==='res'){rt=x[1]||'';st.tab='res';rRes();show('res')}else{st.cat=x[1]||'';rExplore();var v=$('#v-explore');var s=v&&v.querySelector('#feat');if(s)s.scrollIntoView({behavior:'smooth',block:'center'})}});
+/* v22: organizer pricing (same numbers as the web) */
+(function(){var _a=rAcct;rAcct=function(){_a();if(portal()!=='org')return;var es=lang==='es',v=$('#v-acct'),r=v.querySelector('.arow');if(!r)return;var d=document.createElement('div');
+ d.innerHTML='<div class="sec"><b>'+(es?'Tarifas':'Pricing')+'</b><span>'+(es?'Solo cuando vendes':'Only when you sell')+'</span></div><div class="prc"><div><b>5%</b><small>'+(es?'por boleta':'per ticket')+'</small></div><div><b>12%</b><small>'+(es?'por reserva':'per booking')+'</small></div><div><b>0%</b><small>'+(es?'cargo para tus invitados':'fee for your guests')+'</small></div><div><b>'+(es?'Gratis':'Free')+'</b><small>'+(es?'eventos solo con invitación':'invitation-only events')+'</small></div></div>';
+ var ref=r.nextSibling;while(d.firstChild)r.parentNode.insertBefore(d.firstChild,ref)}})();
 
 renderAll();auOpen();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
