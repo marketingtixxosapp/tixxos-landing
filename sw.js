@@ -1,5 +1,5 @@
 /* TIXxOS prototype service worker: pages network-first (always fresh when online), assets cache-first (works offline). */
-var C='tixxos-v20';
+var C='tixxos-v21';
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['app.html','manifest.webmanifest','assets/logo-tixxos.png','assets/splash-field.webp']).catch(function(){})}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

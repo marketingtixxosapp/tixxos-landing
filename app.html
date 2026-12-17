@@ -455,6 +455,46 @@ img{display:block;max-width:100%}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TIXxOS">
+<style id="v21onb">
+.auth .intro{position:relative;flex:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 54px) 26px calc(env(safe-area-inset-bottom) + 26px);touch-action:pan-y;user-select:none}
+.auth .prog{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:26px;right:120px;display:flex;gap:6px}
+.auth .prog i{display:block;flex:1;height:3px;padding:0;border:0;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.auth .prog i b{display:block;height:100%;width:0;background:var(--pill)}.auth .prog i.pd b{width:100%}.auth .prog i.pn b{width:100%;animation:pgIn .5s ease-out}
+@keyframes pgIn{from{width:0}}
+.auth .skp{position:absolute;top:calc(env(safe-area-inset-top) + 40px);right:22px;font-weight:700;font-size:.86rem;color:var(--mut);padding:6px}
+.auth .demo2{top:calc(env(safe-area-inset-top) + 10px)!important;right:22px!important}
+.auth .vis{flex:1;display:grid;place-items:center;min-height:300px;position:relative}
+.auth .fan{position:relative;width:260px;height:320px}
+.auth .fan img{position:absolute;top:0;left:50%;width:190px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.auth .fan .f0{transform:translateX(-50%) rotate(-2deg);z-index:3;top:20px}
+.auth .fan .f1{transform:translateX(-92%) rotate(-12deg) scale(.86);z-index:2;top:34px;opacity:.9}
+.auth .fan .f2{transform:translateX(-8%) rotate(11deg) scale(.86);z-index:1;top:34px;opacity:.9}
+.auth .objs{position:relative;width:280px;height:280px}
+.auth .objs img{position:absolute;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(91,63,214,.5));animation:flt 5s ease-in-out infinite}
+.auth .objs .b0{width:210px;left:35px;top:20px}.auth .objs .b1{width:130px;right:-10px;bottom:6px;animation-delay:-2s}.auth .objs .b2{width:110px;left:-6px;bottom:18px;animation-delay:-3.4s}
+.auth .objs.o2 .b0{width:200px;left:40px;top:10px}.auth .objs.o2 .b1{width:170px;left:auto;right:0;bottom:0}
+@keyframes flt{50%{transform:translateY(-10px) rotate(-2deg)}}
+.auth .txt h1{margin:14px 0 8px}
+.auth .lnk.sm{font-size:.84rem;opacity:.7;margin-top:0}
+.auth .bt svg{flex:none}
+@media (prefers-reduced-motion:reduce){.auth .objs img{animation:none}}
+.acc{display:flex;align-items:center;gap:14px;padding:16px 20px 10px}
+.acc .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 1.4rem var(--disp);color:#121020;background:var(--pill)}
+.acc b{display:block;font-size:1.05rem;word-break:break-all}.acc small{color:var(--mut);font-size:.8rem}
+.arow{display:flex;align-items:center;gap:14px;width:calc(100% - 40px);margin:6px 20px;padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
+.arow img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(91,63,214,.4))}.arow span{flex:1}.arow b{font-size:.95rem}.arow i{font-style:normal;font-size:1.4rem;color:var(--mut)}
+.lnk2{font-weight:700;font-size:.86rem;color:var(--mut);padding:8px}
+#v-build .vbx{margin-top:4px!important}#v-build .vbhd .vbsoon{display:none}#v-build .btn{height:44px;padding:0 18px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+#v-build .fine{font-size:.74rem;color:var(--mut);line-height:1.45}#v-build .vbmap,#v-build .vbmap.food{grid-template-columns:1fr!important}
+#v-build .vbplane .vbsvg,#v-build .vbplane.flat .vbsvg{transform:rotateX(10deg)!important}
+#v-build .vbg>.vbn,#v-build .vbsec>.vbn{flex:1 1 calc(50% - 5px);max-width:none!important}#v-build .vbg>.sw{display:none}#v-build .vbsec>.chip{min-width:0;flex-basis:100%}
+#v-build .vbz .vbbar{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-top:5px;overflow:hidden}#v-build .vbz .vbbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#C9BEFF,#93E9E0)}
+#v-build .vbsec .chip.on{background:color-mix(in srgb,#8F78FA 16%,transparent)!important;color:var(--ink)!important;border-color:#8F78FA!important}
+.auth .spl{z-index:20!important}
+.auth .bgfade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,transparent,rgba(7,6,13,.82) 45%,#07060D);pointer-events:none}
+[data-theme=light] .auth .bgfade{background:linear-gradient(to bottom,transparent,rgba(244,242,247,.85) 45%,#F4F2F7)}
+.auth .intro>*{position:relative}.auth .intro>.bgfade{position:absolute}.auth .intro>.prog,.auth .intro>.skp{position:absolute;z-index:6}
+</style>
 </head>
 <body>
 <div class="stage">
@@ -479,6 +519,8 @@ img{display:block;max-width:100%}
    <section class="view" id="v-res"></section>
    <section class="view" id="v-wallet"></section>
    <section class="view" id="v-org"></section>
+   <section class="view" id="v-build"></section>
+   <section class="view" id="v-acct"></section>
   </div>
   <nav class="tabs" id="tabs">
    <button data-tab="explore" class="on"><i class=xi data-i=ticket></i><span data-t="t.ex">Explore</span></button>
@@ -668,7 +710,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('button,[
  if(a==='back'){show(st.tab);return}
  if(a==='buy'){buy();return}
  if(a==='close'){closeSheet();clearInterval(qrT);return}
- if(a==='settings'){st.tab='org';show('org');$('#v-org').scrollTop=9999;return}
+ if(a==='settings'){st.tab='acct';rAcct();show('acct');return}
  if(a==='scan'){openScan();return}
  if(a==='scango'){scanGo();return}
  if(a==='scanx'){$('#scan').classList.remove('on');rOrg();return}
@@ -913,49 +955,117 @@ var VB=(function(){
  k.parentNode.insertBefore(qa,k);
  var ai=document.createElement('button');ai.className='oai';ai.setAttribute('data-vbopen','ev');ai.innerHTML='<span class="vborb" aria-hidden="true"><i></i><i></i><i></i></span><span><b>'+(es?'Construye tu lugar con IA':'Build your venue with AI')+'</b><small>'+(es?'Secciones, tipos de mesa y salón de restaurante':'Sections, table types and restaurant floor')+'</small></span><em>'+(es?'Concepto · Demo':'Concept · Demo')+'</em>';
  k.parentNode.insertBefore(ai,k.nextSibling);
- var u=null;try{u=JSON.parse(localStorage.getItem('tx_user')||'null')}catch(e){}var so=document.createElement('div');so.className='row';so.innerHTML='<span>'+(u&&u.email?u.email.replace(/</g,''):(es?'Invitado':'Guest'))+'</span><button class="btn btn-g" style="height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:.82rem" data-act="signout">'+(u&&u.email?(es?'Cerrar sesión':'Sign out'):(es?'Iniciar sesión':'Sign in'))+'</button>';v.appendChild(so)};})();
+ var ss=[].slice.call(v.querySelectorAll('.sec')).pop();if(ss&&/Settings|Ajustes/.test(ss.textContent)){var n=ss;while(n){var nx=n.nextElementSibling;if(n===ss||n.classList.contains('row'))n.remove();n=nx}}};})();
 function openVB(mode){var es=lang==='es';$('#sb').innerHTML='<div class="vbtabs"><button class="chip'+(mode==='ev'?' on':'')+'" data-vbopen="ev">'+(es?'Evento':'Event')+'</button><button class="chip'+(mode==='food'?' on':'')+'" data-vbopen="food">'+(es?'Restaurante o discoteca':'Restaurant or club')+'</button></div><div class="vbx" data-vb="'+mode+'"></div>';
  $('#sf').innerHTML='<button class="btn btn-g" style="width:100%" data-act="close">'+(es?'Cerrar':'Close')+'</button>';VB.mount($('#sb'));openSheet();$('#sb').scrollTop=0}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vbopen]');if(!b)return;e.preventDefault();var m=b.getAttribute('data-vbopen');if(m==='scan'){openScan();return}openVB(m)});
 
 
-/* v20: sign-in flow (simulated: nothing is sent; any email and any code work). PENDIENTE engineers: real auth (email code, Apple, Google). */
-var AU={step:'splash',email:'',role:'buyer'};
-function auT(){return lang==='es'?{h:'Vive el plan.',h2:'O créalo.',s:'Eventos, reservas y boletas en un solo lugar, en USA, Colombia y más países.',em:'Continuar con email',ap:'Continuar con Apple',go:'Continuar con Google',soon:'Pronto',guest:'Explorar sin cuenta',legal:'Al continuar aceptas los <a href="https://app.tixxos.com/legal/terms" target="_blank" rel="noopener">Términos</a> y la <a href="https://app.tixxos.com/legal/privacy" target="_blank" rel="noopener">Privacidad</a>.',
- eh:'¿Cuál es tu email?',es:'Te enviamos un código para entrar. Sin contraseñas.',el:'Email',ep:'tu@email.com',cont:'Continuar',bad:'Escribe un email válido.',
+/* v21: demo onboarding (always starts fresh on each launch) + two portals. Simulated: nothing is sent; any email and any code work.
+   PENDIENTE engineers: real auth (email code, Apple, Google), real accounts and roles. */
+try{localStorage.removeItem('tx_user')}catch(e){}
+/* demo: the session lives only in memory, so every launch or reload starts again at the welcome */
+var SS={u:null,get:function(){return this.u},set:function(v){this.u=v},del:function(){this.u=null}};
+var AU={step:'splash',i:0,email:'',role:'buyer',mode:'new'};
+function auT(){return lang==='es'?{
+ slides:[['Encuentra tu próximo plan','Conciertos, fiestas, barcos, chivas y beach clubs en USA, Colombia y más países. Descubre planes de los dos lados.'],
+  ['Reserva en segundos','Mesas, canchas, barcos y pasadías con la hora que quieras. Escoges, pagas y listo.'],
+  ['Todo en tu billetera','Tus boletas y reservas con código QR. En USA pagas con tarjeta o cripto; en Colombia con tarjeta, PSE o Nequi.'],
+  ['¿Organizas? Vende y controla','Publica eventos o reservas, mira las ventas en vivo, valida la entrada y arma tu lugar con IA.']],
+ skip:'Saltar',next:'Siguiente',go:'Empezar',
+ h:'Vive el plan.',h2:'O créalo.',s:'Crea tu cuenta o inicia sesión para guardar tus boletas y reservas.',create:'Crear cuenta con email',signin:'Ya tengo cuenta',ap:'Continuar con Apple',gg:'Continuar con Google',guest:'Ver sin cuenta',
+ legal:'Al continuar aceptas los <a href="https://app.tixxos.com/legal/terms" target="_blank" rel="noopener">Términos</a> y la <a href="https://app.tixxos.com/legal/privacy" target="_blank" rel="noopener">Privacidad</a>.',
+ ehN:'Crea tu cuenta',ehS:'Inicia sesión',es:'Te enviamos un código para entrar. Sin contraseñas.',el:'Email',ep:'tu@email.com',cont:'Continuar',bad:'Escribe un email válido.',
  ch:'Revisa tu correo',cs:function(e){return 'Escribe el código de 6 dígitos que enviamos a <b>'+e+'</b>.'},cd:'Demo: cualquier código funciona.',ver:'Verificar',re:'Reenviar código',
- rh:'¿Cómo vas a usar TIXxOS?',rs:'Puedes cambiarlo después en Ajustes.',rb:['Quiero ir a planes','Boletas y reservas de eventos y lugares.'],ro:['Organizo eventos o tengo un lugar','Vendo boletas o reservas y controlo la entrada.'],start:'Empezar',demo:'Prototipo · simulado',out:'Cerrar sesión',welcome:'Bienvenido'}
- :{h:'Live the plan.',h2:'Or create it.',s:'Events, bookings and tickets in one place, across the USA, Colombia and more countries.',em:'Continue with email',ap:'Continue with Apple',go:'Continue with Google',soon:'Soon',guest:'Explore without an account',legal:'By continuing you agree to the <a href="https://app.tixxos.com/legal/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://app.tixxos.com/legal/privacy" target="_blank" rel="noopener">Privacy</a>.',
- eh:'What’s your email?',es:'We’ll send you a code to sign in. No passwords.',el:'Email',ep:'you@email.com',cont:'Continue',bad:'Enter a valid email.',
+ rh:'¿Qué portal quieres usar?',rs:'Puedes cambiar de portal cuando quieras desde Cuenta.',rb:['Quiero ir a planes','Compra boletas y reserva lugares.'],ro:['Organizo eventos o tengo un lugar','Vende, controla la entrada y mira tus ventas.'],start:'Entrar',
+ demo:'Demo · simulado',welcome:'Bienvenido',ssoT:function(p){return 'Demo: inicio con '+p+' simulado'},
+ tabs:{explore:'Explorar',res:'Reservas',wallet:'Billetera',acct:'Cuenta',org:'Panel',build:'Construir',scan:'Escanear'},
+ acct:'Cuenta',guestN:'Invitado',pB:'Portal compradores',pO:'Portal organizadores',swO:'Cambiar a portal organizadores',swB:'Cambiar a portal compradores',lng:'Idioma',thm:'Tema',dark:'Oscuro',light:'Claro',out:'Cerrar sesión',in:'Iniciar sesión o crear cuenta',restart:'Volver a ver la bienvenida',
+ bh:'Construye con IA',bs:'Arma el mapa de tu evento o el salón de tu restaurante.',bEv:'Evento',bFood:'Restaurante o discoteca',proto:'Prototipo · datos de muestra'}
+:{slides:[['Find your next plan','Concerts, parties, boats, chivas and beach clubs in the USA, Colombia and more countries. Discover plans on both sides.'],
+  ['Book in seconds','Tables, courts, boats and day passes at the time you want. Pick, pay, done.'],
+  ['Everything in your wallet','Your tickets and bookings with a QR code. In the USA pay by card or crypto; in Colombia by card, PSE or Nequi.'],
+  ['Run events? Sell and control','Publish events or bookings, watch sales live, check people in at the door and build your venue with AI.']],
+ skip:'Skip',next:'Next',go:'Get started',
+ h:'Live the plan.',h2:'Or create it.',s:'Create your account or sign in to keep your tickets and bookings.',create:'Create account with email',signin:'I already have an account',ap:'Continue with Apple',gg:'Continue with Google',guest:'Browse without an account',
+ legal:'By continuing you agree to the <a href="https://app.tixxos.com/legal/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://app.tixxos.com/legal/privacy" target="_blank" rel="noopener">Privacy</a>.',
+ ehN:'Create your account',ehS:'Sign in',es:'We’ll send you a code to sign in. No passwords.',el:'Email',ep:'you@email.com',cont:'Continue',bad:'Enter a valid email.',
  ch:'Check your inbox',cs:function(e){return 'Enter the 6-digit code we sent to <b>'+e+'</b>.'},cd:'Demo: any code works.',ver:'Verify',re:'Resend code',
- rh:'How will you use TIXxOS?',rs:'You can change this later in Settings.',rb:['I want to go out','Tickets and bookings for events and places.'],ro:['I run events or a venue','Sell tickets or bookings and control the door.'],start:'Get started',demo:'Prototype · simulated',out:'Sign out',welcome:'Welcome'}}
-function auDraw(){var t=auT(),a=$('#auth'),h='<div class="bgA"></div>';
- if(AU.step==='splash'||AU.step==='home'){h+='<div class="spl'+(AU.step==='home'?' gone':'')+'"><img src="assets/logo-tixxos.png" alt="TIXxOS"><b>'+t.h+'<span>'+t.h2+'</span></b></div>';}
- h+='<span class="demo2">'+t.demo+'</span><div class="in"><div class="stp" style="display:flex;flex-direction:column;flex:1">';
- if(AU.step==='splash'||AU.step==='home'){h+='<img class="lg" src="assets/logo-tixxos.png" alt="TIXxOS"><h1>'+t.h+'<br><span>'+t.h2+'</span></h1><p class="s">'+t.s+'</p>'+
-  '<button class="bt p" data-au="email"><i class=xi data-i=invite></i>'+t.em+'</button><button class="bt g" disabled>'+t.ap+' <em>'+t.soon+'</em></button><button class="bt g" disabled>'+t.go+' <em>'+t.soon+'</em></button>'+
-  '<button class="lnk" data-au="guest">'+t.guest+' →</button><p class="lg2">'+t.legal+'</p>'}
- else if(AU.step==='email'){h+='<button class="bk" data-au="home" aria-label="Back">‹</button><h1 style="margin-top:0">'+t.eh+'</h1><p class="s">'+t.es+'</p><label class="fld"><span>'+t.el+'</span><input id="auE" type="email" inputmode="email" autocomplete="email" placeholder="'+t.ep+'" value="'+AU.email.replace(/"/g,'')+'"></label><p class="err" id="auErr"></p><div style="margin-top:auto"></div><button class="bt p" data-au="sendcode">'+t.cont+'</button>'}
- else if(AU.step==='code'){h+='<button class="bk" data-au="email" aria-label="Back">‹</button><h1 style="margin-top:0">'+t.ch+'</h1><p class="s">'+t.cs(AU.email.replace(/</g,''))+'</p><div class="code">'+[0,1,2,3,4,5].map(function(i){return '<input inputmode="numeric" maxlength="1" data-ci="'+i+'" aria-label="'+(i+1)+'">'}).join('')+'</div><p class="lg2" style="text-align:left;margin:0 0 14px">'+t.cd+'</p><button class="lnk" style="margin:0" data-au="resend">'+t.re+'</button><div style="margin-top:auto"></div><button class="bt p" data-au="verify">'+t.ver+'</button>'}
- else if(AU.step==='role'){h+='<h1 style="margin-top:0">'+t.rh+'</h1><p class="s">'+t.rs+'</p><div class="rl"><button data-role="buyer" class="'+(AU.role==='buyer'?'on':'')+'"><img src="'+A('obj3d-ticket')+'" alt=""><span><b>'+t.rb[0]+'</b><small>'+t.rb[1]+'</small></span></button><button data-role="org" class="'+(AU.role==='org'?'on':'')+'"><img src="'+A('obj3d-calendar')+'" alt=""><span><b>'+t.ro[0]+'</b><small>'+t.ro[1]+'</small></span></button></div><div style="margin-top:auto"></div><button class="bt p" data-au="start">'+t.start+'</button>'}
- a.innerHTML=h+'</div></div>';a.hidden=false;
+ rh:'Which portal do you want?',rs:'You can switch portals anytime from Account.',rb:['I want to go out','Buy tickets and book places.'],ro:['I run events or a venue','Sell, control the door and watch your sales.'],start:'Enter',
+ demo:'Demo · simulated',welcome:'Welcome',ssoT:function(p){return 'Demo: '+p+' sign-in simulated'},
+ tabs:{explore:'Explore',res:'Bookings',wallet:'Wallet',acct:'Account',org:'Dashboard',build:'Build',scan:'Scan'},
+ acct:'Account',guestN:'Guest',pB:'Buyer portal',pO:'Organizer portal',swO:'Switch to organizer portal',swB:'Switch to buyer portal',lng:'Language',thm:'Theme',dark:'Dark',light:'Light',out:'Sign out',in:'Sign in or create account',restart:'See the welcome again',
+ bh:'Build with AI',bs:'Lay out your event map or your restaurant floor.',bEv:'Event',bFood:'Restaurant or club',proto:'Prototype · sample data'}}
+var SLV=[['ev-merryland','fl-arena-live','fl-sunset-bay'],['beach-club','court','vip-table'],['obj3d-qr','obj3d-ticket'],['obj3d-calendar','obj3d-ticket','obj3d-qr']];
+function slideVis(i){var a=SLV[i];if(i<2)return '<div class="fan">'+a.map(function(n,k){return '<img class="f'+k+'" src="'+A(n)+'" alt="">'}).join('')+'</div>';
+ return '<div class="objs o'+i+'">'+a.map(function(n,k){return '<img class="b'+k+'" src="'+A(n)+'" alt="">'}).join('')+'</div>'}
+function auDraw(){var t=auT(),a=$('#auth'),h='<div class="bgA"></div>',S=AU.step;
+ if(S==='splash')h+='<div class="spl"><img src="assets/logo-tixxos.png" alt="TIXxOS"><b>'+t.h+'<span>'+t.h2+'</span></b></div>';
+ h+='<span class="demo2">'+t.demo+'</span>';
+ if(S==='intro'||S==='splash'){var i=AU.i,sl=t.slides[i];
+  h+='<div class="intro"><div class="bgfade"></div><div class="prog">'+t.slides.map(function(_,k){return '<i class="'+(k<i?'pd':k===i?'pn':'')+'"><b></b></i>'}).join('')+'</div><button class="skp" data-au="home">'+t.skip+'</button>'+
+   '<div class="vis stp" data-sw>'+slideVis(i)+'</div><div class="txt stp"><h1>'+sl[0]+'</h1><p class="s">'+sl[1]+'</p></div>'+
+   '<button class="bt p" data-au="'+(i<3?'next':'home')+'">'+(i<3?t.next+' →':t.go)+'</button></div>'}
+ else{h+='<div class="bgfade"></div><div class="in"><div class="stp" style="display:flex;flex-direction:column;flex:1">';
+  if(S==='home'){h+='<img class="lg" src="assets/logo-tixxos.png" alt="TIXxOS"><h1>'+t.h+'<br><span>'+t.h2+'</span></h1><p class="s">'+t.s+'</p>'+
+   '<button class="bt p" data-au="new"><i class=xi data-i=invite></i>'+t.create+'</button>'+
+   '<button class="bt g" data-au="sso" data-p="Apple"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.6-1.9-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4.1 2.4-1.8 3.1-.5 7.6 1.2 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4.2zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>'+t.ap+'</button>'+
+   '<button class="bt g" data-au="sso" data-p="Google"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/></svg>'+t.gg+'</button>'+
+   '<button class="lnk" data-au="signin">'+t.signin+'</button><button class="lnk sm" data-au="guest">'+t.guest+' →</button><p class="lg2">'+t.legal+'</p>'}
+  else if(S==='email'){h+='<button class="bk" data-au="home" aria-label="Back">‹</button><h1 style="margin-top:0">'+(AU.mode==='new'?t.ehN:t.ehS)+'</h1><p class="s">'+t.es+'</p><label class="fld"><span>'+t.el+'</span><input id="auE" type="email" inputmode="email" autocomplete="email" placeholder="'+t.ep+'" value="'+AU.email.replace(/"/g,'')+'"></label><p class="err" id="auErr"></p><div style="margin-top:auto"></div><button class="bt p" data-au="sendcode">'+t.cont+'</button>'}
+  else if(S==='code'){h+='<button class="bk" data-au="email" aria-label="Back">‹</button><h1 style="margin-top:0">'+t.ch+'</h1><p class="s">'+t.cs(AU.email.replace(/</g,''))+'</p><div class="code">'+[0,1,2,3,4,5].map(function(i){return '<input inputmode="numeric" maxlength="1" data-ci="'+i+'" aria-label="'+(i+1)+'">'}).join('')+'</div><p class="lg2" style="text-align:left;margin:0 0 14px">'+t.cd+'</p><button class="lnk" style="margin:0" data-au="resend">'+t.re+'</button><div style="margin-top:auto"></div><button class="bt p" data-au="verify">'+t.ver+'</button>'}
+  else if(S==='role'){h+='<h1 style="margin-top:0">'+t.rh+'</h1><p class="s">'+t.rs+'</p><div class="rl"><button data-role="buyer" class="'+(AU.role==='buyer'?'on':'')+'"><img src="'+A('obj3d-ticket')+'" alt=""><span><b>'+t.rb[0]+'</b><small>'+t.rb[1]+'</small></span></button><button data-role="org" class="'+(AU.role==='org'?'on':'')+'"><img src="'+A('obj3d-calendar')+'" alt=""><span><b>'+t.ro[0]+'</b><small>'+t.ro[1]+'</small></span></button></div><div style="margin-top:auto"></div><button class="bt p" data-au="start">'+t.start+'</button>'}
+  h+='</div></div>'}
+ a.innerHTML=h;a.hidden=false;
  var e=$('#auE');if(e)setTimeout(function(){e.focus()},350);var c=a.querySelector('[data-ci="0"]');if(c)setTimeout(function(){c.focus()},350)}
-function auDone(guest){var t=auT();try{localStorage.setItem('tx_user',JSON.stringify(guest?{guest:1}:{email:AU.email,role:AU.role}))}catch(e){}
- try{rOrg()}catch(x){}var a=$('#auth');a.classList.add('out');setTimeout(function(){a.hidden=true;a.classList.remove('out')},460);
- show(!guest&&AU.role==='org'?'org':'explore');if(!guest&&AU.role==='org')st.tab='org';if(!guest)toast(t.welcome+' · '+AU.email.split('@')[0])}
-function auOpen(){var u=null;try{u=JSON.parse(localStorage.getItem('tx_user')||'null')}catch(e){}if(u){if(u.role==='org'){st.tab='org';show('org')}return}AU.step='splash';auDraw();setTimeout(function(){if(AU.step==='splash'){var s=$('#auth .spl');if(s)s.classList.add('gone');AU.step='home'}},1500)}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#auth [data-au],#auth [data-role],[data-act=signout]');if(!b)return;var k=b.getAttribute('data-au'),t=auT();
- if(b.getAttribute('data-act')==='signout'){try{localStorage.removeItem('tx_user')}catch(x){}AU={step:'home',email:'',role:'buyer'};auDraw();return}
+/* portals: buyer = explore/bookings/wallet/account; organizer = dashboard/build/scan/account */
+function portal(){var u=SS.get();return u&&u.role==='org'?'org':'buyer'}
+function drawTabs(){var t=auT().tabs,p=portal(),ic={explore:'ticket',res:'calendar',wallet:'wallet',acct:'people',org:'chart',build:'table',scan:'scan'};
+ var list=p==='org'?['org','build','scan','acct']:['explore','res','wallet','acct'];
+ $('#tabs').innerHTML=list.map(function(k){return '<button '+(k==='scan'?'data-act="scan"':'data-tab="'+k+'"')+' class="'+(st.tab===k?'on':'')+'"><i class=xi data-i='+ic[k]+'></i><span>'+t[k]+'</span></button>'}).join('')}
+function home(){return portal()==='org'?'org':'explore'}
+function rAcct(){var t=auT(),u=SS.get(),p=portal(),nm=u&&u.email?u.email:t.guestN,ini=(nm[0]||'G').toUpperCase(),dk=document.documentElement.getAttribute('data-theme')!=='light';
+ $('#v-acct').innerHTML='<div class="hd"><div><small>'+(p==='org'?t.pO:t.pB)+'</small><h2>'+t.acct+'</h2></div></div>'+
+  '<div class="acc"><span class="av">'+esc(ini)+'</span><div><b>'+esc(nm)+'</b><small>'+(p==='org'?t.pO:t.pB)+'</small></div></div>'+
+  '<button class="arow" data-acc="switch"><img src="'+A(p==='org'?'obj3d-ticket':'obj3d-calendar')+'" alt=""><span><b>'+(p==='org'?t.swB:t.swO)+'</b></span><i>›</i></button>'+
+  '<div class="sec"><b>'+(lang==='es'?'Ajustes':'Settings')+'</b><span>'+t.proto+'</span></div><div class="row"><span>'+t.lng+'</span><div class="seg" style="margin:0;width:150px"><button data-lang="en" class="'+(lang==='en'?'on':'')+'">EN</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">ES</button></div></div>'+
+  '<div class="row"><span>'+t.thm+'</span><div class="seg" style="margin:0;width:150px"><button data-theme="dark" class="'+(dk?'on':'')+'">'+t.dark+'</button><button data-theme="light" class="'+(dk?'':'on')+'">'+t.light+'</button></div></div>'+
+  '<div style="padding:22px 20px;display:grid;gap:10px"><button class="btn btn-g" style="width:100%" data-acc="out">'+(u&&u.email?t.out:t.in)+'</button><button class="lnk2" data-acc="restart">'+t.restart+'</button></div>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rBuild(){var t=auT(),m=st.vbm||'ev';
+ $('#v-build').innerHTML='<div class="hd"><div><small><span class="demo">DEMO</span> '+t.bs+'</small><h2>'+t.bh+'</h2></div></div><div style="padding:0 20px 20px"><div class="vbtabs"><button class="chip'+(m==='ev'?' on':'')+'" data-bm="ev">'+t.bEv+'</button><button class="chip'+(m==='food'?' on':'')+'" data-bm="food">'+t.bFood+'</button></div><div class="vbx" data-vb="'+m+'"></div></div>';
+ VB.mount($('#v-build'))}
+(function(){var _ra=renderAll;renderAll=function(){_ra();drawTabs();rAcct();rBuild()}})();
+function auDone(guest,role){var t=auT();SS.set(guest?{guest:1,role:'buyer'}:{email:AU.email,role:role||AU.role});
+ var a=$('#auth');a.classList.add('out');setTimeout(function(){a.hidden=true;a.classList.remove('out')},460);
+ st.tab=home();renderAll();show(st.tab);if(!guest)toast(t.welcome+' · '+AU.email.split('@')[0])}
+function auOpen(){var u=SS.get();if(u){st.tab=home();drawTabs();show(st.tab);return}AU={step:'splash',i:0,email:'',role:'buyer',mode:'new'};auDraw();
+ setTimeout(function(){if(AU.step==='splash'){AU.step='intro';var s=$('#auth .spl');if(s){s.classList.add('gone');setTimeout(function(){if(AU.step==='intro')auDraw()},600)}}},1700)}
+function auSlide(d){var n=AU.i+d;if(n<0)return;if(n>3){AU.step='home';auDraw();return}AU.i=n;AU.step='intro';auDraw()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#auth [data-au],#auth [data-role],[data-acc],[data-bm]');if(!b)return;var k=b.getAttribute('data-au'),t=auT();
+ if(b.hasAttribute('data-bm')){st.vbm=b.getAttribute('data-bm');rBuild();return}
+ if(b.hasAttribute('data-acc')){var c=b.getAttribute('data-acc'),u=SS.get()||{guest:1};
+  if(c==='switch'){u.role=portal()==='org'?'buyer':'org';SS.set(u);st.tab=home();renderAll();show(st.tab);toast(u.role==='org'?t.pO:t.pB);return}
+  if(c==='out'){SS.del();AU={step:'home',i:0,email:'',role:'buyer',mode:'new'};auDraw();return}
+  if(c==='restart'){SS.del();auOpen();return}return}
  if(b.hasAttribute('data-role')){AU.role=b.getAttribute('data-role');auDraw();return}
+ if(k==='next'){auSlide(1);return}
  if(k==='guest'){auDone(true);return}
+ if(k==='sso'){AU.email=(b.getAttribute('data-p')==='Apple'?'apple.user':'google.user')+'@demo.tixxos';toast(t.ssoT(b.getAttribute('data-p')));AU.step='role';auDraw();return}
+ if(k==='new'||k==='signin'){AU.mode=k;AU.step='email';auDraw();return}
  if(k==='home'||k==='email'){AU.step=k;auDraw();return}
  if(k==='sendcode'){var v=($('#auE').value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#auErr').textContent=t.bad;return}AU.email=v;AU.step='code';auDraw();return}
  if(k==='resend'){toast(lang==='es'?'Código reenviado (demo)':'Code resent (demo)');return}
  if(k==='verify'){AU.step='role';auDraw();return}
- if(k==='start'){auDone(false);return}});
+ if(k==='start'){auDone(false);return}},true);
+/* swipe between intro slides */
+(function(){var x0=null;document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#auth .intro')&&!e.target.closest('button'))x0=e.clientX});
+ document.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40&&AU.step==='intro')auSlide(dx<0?1:-1)})})();
 document.addEventListener('input',function(e){var i=e.target;if(!i.hasAttribute||!i.hasAttribute('data-ci'))return;i.value=i.value.replace(/\D/g,'').slice(0,1);var n=+i.getAttribute('data-ci');if(i.value&&n<5){var nx=document.querySelector('[data-ci="'+(n+1)+'"]');if(nx)nx.focus()}
  if(n===5&&i.value){AU.step='role';setTimeout(auDraw,250)}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='auE'){var b=document.querySelector('[data-au=sendcode]');if(b)b.click()}});
+/* theme/lang buttons re-render the account view and keep the current tab */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme],[data-lang]');if(!b)return;setTimeout(function(){rAcct();drawTabs();if(b.hasAttribute('data-lang')){rBuild();show(st.tab)}},0)});
 
 renderAll();auOpen();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
